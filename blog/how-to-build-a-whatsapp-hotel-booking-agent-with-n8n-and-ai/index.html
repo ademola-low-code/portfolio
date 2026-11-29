@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="sV623p7vyGP_hwC50UyK5GpEBdG9VdT76B8qMQp-D2Q">
+<title>How to Build a WhatsApp Hotel Booking Agent with n8n and AI — Ganiyu Usman Ademola</title>
+<meta name="description" content="Build a working WhatsApp hotel booking agent using n8n, OpenAI, and Google Sheets, complete with live availability checks and deposit collection.">
+<link rel="canonical" href="https://ganiyuusman.netlify.app/blog/how-to-build-a-whatsapp-hotel-booking-agent-with-n8n-and-ai/">
+<meta property="og:title" content="How to Build a WhatsApp Hotel Booking Agent with n8n and AI — Ganiyu Usman Ademola">
+<meta property="og:description" content="Build a working WhatsApp hotel booking agent using n8n, OpenAI, and Google Sheets, complete with live availability checks and deposit collection.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ganiyuusman.netlify.app/blog/how-to-build-a-whatsapp-hotel-booking-agent-with-n8n-and-ai/">
+<meta property="og:site_name" content="Ganiyu Usman Ademola">
+<meta property="og:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ganiyu Usman Ademola — I build AI agents that run businesses while you sleep">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta name="theme-color" content="#0C1618">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1618'/%3E%3Ccircle cx='10' cy='16' r='4' fill='%2317A85E'/%3E%3Crect x='16' y='14.5' width='8' height='3' rx='1.5' fill='%2317A85E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Build a WhatsApp Hotel Booking Agent with n8n and AI — Ganiyu Usman Ademola","description":"Build a working WhatsApp hotel booking agent using n8n, OpenAI, and Google Sheets, complete with live availability checks and deposit collection.","datePublished":"2026-11-29T00:00:00.000Z","dateModified":"2026-11-29T00:00:00.000Z","author":{"@type":"Person","name":"Ganiyu Usman Ademola","url":"https://ganiyuusman.netlify.app"},"publisher":{"@type":"Person","name":"Ganiyu Usman Ademola"},"mainEntityOfPage":"https://ganiyuusman.netlify.app/blog/how-to-build-a-whatsapp-hotel-booking-agent-with-n8n-and-ai/"}</script>
+</head>
+<body>
+<div class="grain"></div>
+<nav id="nav">
+  <a href="/" class="logo"><span class="logo-dot"></span>Ganiyu</a>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+  </ul>
+  <a class="btn btn-sm btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Call</a>
+  <button class="menu-btn" id="menubtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<article class="post">
+  <div class="wrap-narrow">
+    <div class="post-meta">
+      <span class="post-cat">Hospitality</span>
+      <span>29 November 2026</span>
+      <span>·</span>
+      <span>6 min read</span>
+    </div>
+    <h1>How to Build a WhatsApp Hotel Booking Agent with n8n and AI</h1>
+    <p class="excerpt">Build a working WhatsApp hotel booking agent using n8n, OpenAI, and Google Sheets, complete with live availability checks and deposit collection.</p>
+    <div class="prose">
+<p>A guest messages your hotel WhatsApp at 11:00 PM asking if you have a double room open for next Friday. By the time your front desk sees it at 7:00 AM, the guest has already booked somewhere else.</p>
+<p>Most small hotels lose direct bookings not because their rooms are bad, but because their response time is slow. A guest who asks for availability on WhatsApp wants an answer in thirty seconds, not eight hours.</p>
+<p>You can fix this with a basic n8n workflow, an OpenAI Assistant, and a Google Sheet for your inventory. When Cortexa, a tech agency in Greece, needed a WhatsApp booking system for a boutique hotel, we built a multilingual AI agent across WhatsApp, Viber, and Telegram that handled the full conversation and verified payment receipts using Vision AI. </p>
+<p>You do not need an enterprise property management system to get started. Here is how to build a clean, reliable WhatsApp booking agent yourself.</p>
+<h2>The basic architecture</h2>
+<p>The system relies on four parts:</p>
+<ol>
+<li><strong>Meta WhatsApp Business Cloud API</strong>: Receives incoming messages and sends replies.</li>
+<li><strong>n8n Webhook &amp; Router</strong>: Receives the payload from Meta, tracks the user&#39;s session state, and passes data between nodes.</li>
+<li><strong>OpenAI API (GPT-4o)</strong>: Reads the conversation, extracts key details (check-in date, check-out date, room type, guest count), and formats answers.</li>
+<li><strong>Google Sheets (or Database)</strong>: Acts as your lightweight Property Management System (PMS) to store room inventory and direct reservations.</li>
+</ol>
+<pre><code>Guest (WhatsApp) ──&gt; Meta API ──&gt; n8n Webhook ──&gt; OpenAI Agent ──&gt; Google Sheets (Check Availability)
+                                                                │
+Guest &lt;── Meta API &lt;── n8n Send Message &lt;── Formats Reply &lt;─────┘
+</code></pre>
+<h2>Step 1: Catching the incoming WhatsApp payload</h2>
+<p>Set up a Webhook node in n8n set to <code>POST</code>. Map this webhook URL to your Meta Developer Console under WhatsApp product settings. </p>
+<p>When a user messages your business number, Meta sends a nested JSON payload. The two values you need immediately are the sender&#39;s phone number (<code>from</code>) and the message body (<code>text.body</code>).</p>
+<p>Use a Set node in n8n to clean the data:</p>
+<pre><code class="language-json">{
+  &quot;guest_phone&quot;: &quot;={{ $json.body.entry[0].changes[0].value.messages[0].from }}&quot;,
+  &quot;message_text&quot;: &quot;={{ $json.body.entry[0].changes[0].value.messages[0].text.body }}&quot;,
+  &quot;guest_name&quot;: &quot;={{ $json.body.entry[0].changes[0].value.contacts[0].profile.name }}&quot;
+}
+</code></pre>
+<p>Store incoming messages in a simple database or n8n&#39;s data store using the <code>guest_phone</code> as the primary key. If you do not track conversation context, the AI will ask for the check-in date twice.</p>
+<h2>Step 2: Structuring the AI Agent with tool calling</h2>
+<p>Do not let an LLM write freely without tools. If a guest asks, &quot;Do you have a room next Tuesday?&quot;, the AI must not guess availability. It must call a tool that reads your actual calendar.</p>
+<p>In n8n, use the <strong>AI Agent</strong> node connected to an <strong>OpenAI Chat Model</strong> (GPT-4o). Give the agent a strict system prompt:</p>
+<blockquote>
+<p>You are the front desk concierge for SeaBreeze Boutique Hotel. 
+Your goal is to help guests check availability and book a stay.
+You must ALWAYS use the <code>check_availability</code> tool before confirming a room is free.
+Never guess prices or availability.
+Keep answers under three sentences. Be clear, polite, and helpful.</p>
+</blockquote>
+<p>Attach two custom tools to the AI Agent node using n8n Sub-workflows or Function Nodes:</p>
+<ol>
+<li><code>check_availability</code>: Takes <code>check_in_date</code>, <code>check_out_date</code>, and <code>room_type</code>. Returns available rooms and total price.</li>
+<li><code>create_hold_booking</code>: Takes <code>guest_name</code>, <code>guest_phone</code>, <code>check_in_date</code>, <code>check_out_date</code>, and <code>room_type</code>. Creates a pending booking row in Google Sheets.</li>
+</ol>
+<h2>Step 3: Checking real availability in Google Sheets</h2>
+<p>Your <code>check_availability</code> tool queries your inventory sheet. A simple tab structure works fine for small properties:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Room_ID</th>
+<th align="left">Room_Type</th>
+<th align="left">Status</th>
+<th align="left">Price_Per_Night</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">101</td>
+<td align="left">Deluxe Double</td>
+<td align="left">Available</td>
+<td align="left">120</td>
+</tr>
+<tr>
+<td align="left">102</td>
+<td align="left">Deluxe Double</td>
+<td align="left">Booked</td>
+<td align="left">120</td>
+</tr>
+<tr>
+<td align="left">103</td>
+<td align="left">Sea View Suite</td>
+<td align="left">Available</td>
+<td align="left">200</td>
+</tr>
+</tbody></table>
+<p>Create another tab called <code>Bookings</code>:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Booking_ID</th>
+<th align="left">Guest_Name</th>
+<th align="left">Guest_Phone</th>
+<th align="left">Room_ID</th>
+<th align="left">Check_In</th>
+<th align="left">Check_Out</th>
+<th align="left">Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">BK-904</td>
+<td align="left">John Doe</td>
+<td align="left">447123456789</td>
+<td align="left">102</td>
+<td align="left">2026-06-10</td>
+<td align="left">2026-06-15</td>
+<td align="left">Confirmed</td>
+</tr>
+</tbody></table>
+<p>The n8n sub-workflow runs a lookup on the <code>Bookings</code> tab. If the requested dates overlap with an existing row for that <code>Room_ID</code> where <code>Status</code> is &#39;Confirmed&#39; or &#39;Pending&#39;, return <code>unavailable</code>. </p>
+<p>If the room is free, return the calculated price (Nights × Rate).</p>
+<h2>Step 4: Collecting the deposit and confirming the booking</h2>
+<p>Never let an AI automatically set a booking status to &quot;Confirmed&quot; without money changing hands. The biggest mistake small hotels make with bots is taking unverified reservations, leading to no-shows.</p>
+<p>Use a two-stage status system:</p>
+<ol>
+<li>The bot creates a row with <code>Status = Pending</code>.</li>
+<li>The bot sends a reply: <em>&quot;Deluxe Double is available for £240 total. To hold this room, please pay a £50 deposit using this payment link: [Stripe Link].&quot;</em></li>
+<li>Pass the <code>Booking_ID</code> inside the Stripe Payment Link metadata.</li>
+</ol>
+<p>When Stripe fires a <code>charge.succeeded</code> webhook to n8n, an n8n workflow reads the metadata, updates the Google Sheet row to <code>Confirmed</code>, and sends a WhatsApp confirmation message back to the guest with their booking reference.</p>
+<p>When we built ELARA, a WhatsApp spa concierge system, we implemented live capacity checks precisely to handle this handoff safely without allowing overbookings.</p>
+<h2>What usually goes wrong</h2>
+<p>Building a basic text bot takes an hour. Making it reliable for a real business requires handling the edge cases that break conversation flows.</p>
+<h3>1. Date format confusion</h3>
+<p>Guests write dates in hundreds of ways: &quot;next Friday&quot;, &quot;12/05&quot;, &quot;May 12th&quot;, or &quot;5th of Dec&quot;. If your bot passes &quot;next Friday&quot; directly into a Google Sheets lookup, the workflow fails. Force the AI agent tool to extract dates strictly in ISO format (<code>YYYY-MM-DD</code>) before passing them to the sub-workflow.</p>
+<h3>2. Multi-message bursts</h3>
+<p>Guests rarely send one complete message. They send three in five seconds:</p>
+<ul>
+<li><em>Message 1:</em> &quot;Hi&quot;</li>
+<li><em>Message 2:</em> &quot;Do you have rooms for tomorrow?&quot;</li>
+<li><em>Message 3:</em> &quot;For 2 adults&quot;</li>
+</ul>
+<p>If your n8n workflow triggers immediately on Message 1, it will run three separate parallel executions. The bot will reply three times, getting confused by its own state. </p>
+<p>Fix this by setting up a 10-second delay buffer or using a Redis queue node in n8n to group incoming messages from the same phone number before passing them to the AI agent.</p>
+<h3>3. Infinite conversation loops</h3>
+<p>If a guest replies with an image, a voice note, or a thumbs-up emoji, the AI might get confused and re-trigger an old prompt. Always add a fallback Code node in n8n checking the message type. If <code>message_type != text</code>, branch to a node that gracefully asks for text or routes the chat to your human front desk team.</p>
+<h2>Limitations and reality check</h2>
+<p>Google Sheets works fine as a database if you have fewer than 15 rooms and low transaction volume. If you manage 30+ rooms or list your property across Booking.com and Airbnb simultaneously, using a raw spreadsheet for inventory will eventually cause race conditions where two people book the same room at the exact same second.</p>
+<p>In those cases, use n8n to connect your WhatsApp bot directly to a channel manager API (like Beds24 or Cloudbeds) rather than a spreadsheet. The n8n logic stays almost identical, but the API handles the underlying calendar locks safely.</p>
+
+    </div>
+    <div class="post-cta">
+      <h3>Want this built for your business?</h3>
+      <p>I build AI agents and automation systems like the ones in this article — in production, not in theory. Book a free 30-minute call and I'll map out what it would take for you.</p>
+      <a class="btn btn-lg btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Free Call</a>
+    </div>
+    <a class="back-link" href="/blog/">← All articles</a>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="/" class="logo" style="margin:0"><span class="logo-dot"></span>Ganiyu Usman Ademola</a>
+        <p>AI &amp; Automation Engineer building agents and workflows that remove manual work for good. Available worldwide, remote.</p>
+        <div class="socials">
+          <a class="soc" href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a class="soc" href="https://github.com/ademola-low-code" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.7C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.14-.24-4.39-1.07-4.39-4.77a3.74 3.74 0 0 1 1-2.6 3.44 3.44 0 0 1 .09-2.56s.84-.27 2.75 1a9.63 9.63 0 0 1 5 0c1.91-1.29 2.75-1 2.75-1a3.44 3.44 0 0 1 .09 2.56 3.74 3.74 0 0 1 1 2.6c0 3.71-2.26 4.53-4.41 4.77a2.4 2.4 0 0 1 .69 1.87v2.77c0 .27.16.59.67.5A10 10 0 0 0 12 2z"/></svg></a>
+          <a class="soc" href="mailto:usmanganiyu1596@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Navigate</h5>
+        <a href="/#work">Featured Work</a>
+        <a href="/#services">Services &amp; Pricing</a>
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h5>Get In Touch</h5>
+        <a href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+        <a href="mailto:usmanganiyu1596@gmail.com?subject=Project%20Enquiry">usmanganiyu1596@gmail.com</a>
+        <a href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.upwork.com/freelancers/~01ed8a8588148146fe" target="_blank" rel="noopener">Upwork</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Ganiyu Usman Ademola</span>
+      <span>Built and automated by hand · Remote, worldwide</span>
+    </div>
+  </div>
+</footer>
+<div class="pill">
+  <div class="pill-in">
+    <a href="/#home"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a>
+    <a href="/#work"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>Work</span></a>
+    <a href="/blog/" class="on"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Blog</span></a>
+    <a href="/#contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact</span></a>
+  </div>
+</div>
+<script src="/assets/js/site.js?v=3" defer></script>
+</body>
+</html>
