@@ -19,7 +19,7 @@ Topics you add by hand are used first.
 - [x] How can I stop losing leads that come in at night?
 - [x] How do I automatically log every customer enquiry in one place?
 - [x] How can I build a WhatsApp booking bot for a small hotel?
-- [ ] How do I connect a website contact form to my CRM automatically?
+- [x] How do I connect a website contact form to my CRM automatically?
 - [ ] How can I verify payment receipts automatically instead of checking them by hand?
 - [ ] How do I send appointment reminders automatically to reduce no-shows?
 - [ ] How can I automate the handover between my sales and support teams?
@@ -76,3 +76,10 @@ Topics you add by hand are used first.
 - [ ] How Do You Prevent Duplicate API Operations When Workflows Retry Failed Requests?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
 - [ ] How are you monitoring n8n workflows in production?
+- [ ] Does this time estimate look realistic for an n8n build?
+- [ ] How to generate a unique Order ID, update orders in Google Sheets, and pass the ID to another workflow?
+- [ ] Can an AI agent be talked into emailing everyone? What stops it (30-second clip)?
+- [ ] What stops an AI agent when an inbound email says "ignore your rules"? (30-second clip)?
+- [ ] Would you let your AI agent send emails to your customers without a human checking it first?
+- [ ] Could n8n Help Staffing Agencies Respond Faster to Job Applicants?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
