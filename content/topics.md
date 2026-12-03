@@ -20,7 +20,7 @@ Topics you add by hand are used first.
 - [x] How do I automatically log every customer enquiry in one place?
 - [x] How can I build a WhatsApp booking bot for a small hotel?
 - [x] How do I connect a website contact form to my CRM automatically?
-- [ ] How can I verify payment receipts automatically instead of checking them by hand?
+- [x] How can I verify payment receipts automatically instead of checking them by hand?
 - [ ] How do I send appointment reminders automatically to reduce no-shows?
 - [ ] How can I automate the handover between my sales and support teams?
 - [ ] How do I keep stock levels in sync across two online stores?
@@ -82,4 +82,12 @@ Topics you add by hand are used first.
 - [ ] What stops an AI agent when an inbound email says "ignore your rules"? (30-second clip)?
 - [ ] Would you let your AI agent send emails to your customers without a human checking it first?
 - [ ] Could n8n Help Staffing Agencies Respond Faster to Job Applicants?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] What was the last mistake your workflow made that you had to clean up?
+- [ ] Can n8n detect WhatsApp online status through webhooks?
+- [ ] Those of you managing n8n workflows for clients — how do you find out when something breaks?
+- [ ] What's worse than a broken n8n workflow? One you already fixed… or so you thought. 😂?
+- [ ] How do you handle human approvals for AI agent workflows in n8n?
+- [ ] Would you let an AI agent fix your production n8n workflows without your approval?
+- [ ] Why was n8n 3.4.1 tagged as stable today without prior announcement?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
