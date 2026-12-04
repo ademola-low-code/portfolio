@@ -21,7 +21,7 @@ Topics you add by hand are used first.
 - [x] How can I build a WhatsApp booking bot for a small hotel?
 - [x] How do I connect a website contact form to my CRM automatically?
 - [x] How can I verify payment receipts automatically instead of checking them by hand?
-- [ ] How do I send appointment reminders automatically to reduce no-shows?
+- [x] How do I send appointment reminders automatically to reduce no-shows?
 - [ ] How can I automate the handover between my sales and support teams?
 - [ ] How do I keep stock levels in sync across two online stores?
 - [ ] How can I get a daily summary of my business in my inbox every morning?
@@ -91,3 +91,11 @@ Topics you add by hand are used first.
 - [ ] Would you let an AI agent fix your production n8n workflows without your approval?
 - [ ] Why was n8n 3.4.1 tagged as stable today without prior announcement?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] How do you check that a changed webhook payload won't break the next step?
+- [ ] How Can n8n Automate Student Enrollment and Course Notifications in an E-Learning Application?
+- [ ] Your workflow got it wrong in front of a client: what did you say to them, and what changed afterwards?
+- [ ] Execution logs “too large to display” in the UI and API, how can I read error logs?
+- [ ] What do you use as the idempotency key for a write in n8n?
+- [ ] What I learned this week about silent n8n failures, and I'm looking for a few people to test with?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] Is 24GB RAM on a Mac mini Enough for a 24/7 Local AI Agent and Development Work?
