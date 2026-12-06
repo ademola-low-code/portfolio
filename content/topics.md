@@ -22,7 +22,7 @@ Topics you add by hand are used first.
 - [x] How do I connect a website contact form to my CRM automatically?
 - [x] How can I verify payment receipts automatically instead of checking them by hand?
 - [x] How do I send appointment reminders automatically to reduce no-shows?
-- [ ] How can I automate the handover between my sales and support teams?
+- [x] How can I automate the handover between my sales and support teams?
 - [ ] How do I keep stock levels in sync across two online stores?
 - [ ] How can I get a daily summary of my business in my inbox every morning?
 - [ ] How do I route urgent customer complaints to the right person instantly?
@@ -99,3 +99,6 @@ Topics you add by hand are used first.
 - [ ] What I learned this week about silent n8n failures, and I'm looking for a few people to test with?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
 - [ ] Is 24GB RAM on a Mac mini Enough for a 24/7 Local AI Agent and Development Work?
+- [ ] How to avoid loops with returning webhooks?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] Can Muse (Meta's AI agent) be linked to WhatsApp Business, or only to regular WhatsApp?
