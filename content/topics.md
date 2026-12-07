@@ -23,7 +23,7 @@ Topics you add by hand are used first.
 - [x] How can I verify payment receipts automatically instead of checking them by hand?
 - [x] How do I send appointment reminders automatically to reduce no-shows?
 - [x] How can I automate the handover between my sales and support teams?
-- [ ] How do I keep stock levels in sync across two online stores?
+- [x] How do I keep stock levels in sync across two online stores?
 - [ ] How can I get a daily summary of my business in my inbox every morning?
 - [ ] How do I route urgent customer complaints to the right person instantly?
 - [ ] How can a small clinic automate appointment booking without expensive software?
@@ -102,3 +102,10 @@ Topics you add by hand are used first.
 - [ ] How to avoid loops with returning webhooks?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
 - [ ] Can Muse (Meta's AI agent) be linked to WhatsApp Business, or only to regular WhatsApp?
+- [ ] Do you let n8n workflows pay invoices without someone clicking approve?
+- [ ] How do you catch webhook triggers that never fired?
+- [ ] WhatsApp AI agent in production: how do you handle rapid messages, memory and human handoff?
+- [ ] Google OAuth Personal Mode with n8n Cloud — Is the hosted callback supported?
+- [ ] How do you detect silent failures in successful n8n workflows?
+- [ ] When a sign-in dies overnight in n8n, what's it worth to you to be told exactly what broke?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?

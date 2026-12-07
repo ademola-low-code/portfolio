@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="sV623p7vyGP_hwC50UyK5GpEBdG9VdT76B8qMQp-D2Q">
+<title>How to Sync Inventory Across Two Online Stores Using n8n — Ganiyu Usman Ademola</title>
+<meta name="description" content="Learn how to sync inventory between WooCommerce and Shopify using n8n webhooks to prevent overselling without paying for extra SaaS apps.">
+<link rel="canonical" href="https://ganiyuusman.netlify.app/blog/how-to-sync-inventory-across-two-online-stores-using-n8n/">
+<meta property="og:title" content="How to Sync Inventory Across Two Online Stores Using n8n — Ganiyu Usman Ademola">
+<meta property="og:description" content="Learn how to sync inventory between WooCommerce and Shopify using n8n webhooks to prevent overselling without paying for extra SaaS apps.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ganiyuusman.netlify.app/blog/how-to-sync-inventory-across-two-online-stores-using-n8n/">
+<meta property="og:site_name" content="Ganiyu Usman Ademola">
+<meta property="og:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ganiyu Usman Ademola — I build AI agents that run businesses while you sleep">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta name="theme-color" content="#0C1618">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1618'/%3E%3Ccircle cx='10' cy='16' r='4' fill='%2317A85E'/%3E%3Crect x='16' y='14.5' width='8' height='3' rx='1.5' fill='%2317A85E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Sync Inventory Across Two Online Stores Using n8n — Ganiyu Usman Ademola","description":"Learn how to sync inventory between WooCommerce and Shopify using n8n webhooks to prevent overselling without paying for extra SaaS apps.","datePublished":"2026-12-07T00:00:00.000Z","dateModified":"2026-12-07T00:00:00.000Z","author":{"@type":"Person","name":"Ganiyu Usman Ademola","url":"https://ganiyuusman.netlify.app"},"publisher":{"@type":"Person","name":"Ganiyu Usman Ademola"},"mainEntityOfPage":"https://ganiyuusman.netlify.app/blog/how-to-sync-inventory-across-two-online-stores-using-n8n/"}</script>
+</head>
+<body>
+<div class="grain"></div>
+<nav id="nav">
+  <a href="/" class="logo"><span class="logo-dot"></span>Ganiyu</a>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+  </ul>
+  <a class="btn btn-sm btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Call</a>
+  <button class="menu-btn" id="menubtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<article class="post">
+  <div class="wrap-narrow">
+    <div class="post-meta">
+      <span class="post-cat">Business Operations</span>
+      <span>7 December 2026</span>
+      <span>·</span>
+      <span>5 min read</span>
+    </div>
+    <h1>How to Sync Inventory Across Two Online Stores Using n8n</h1>
+    <p class="excerpt">Learn how to sync inventory between WooCommerce and Shopify using n8n webhooks to prevent overselling without paying for extra SaaS apps.</p>
+    <div class="prose">
+<p>You sell a product on Shopify. Ten minutes later, someone buys the last unit of that exact product on WooCommerce. </p>
+<p>You now have to email one of those customers, apologize, issue a refund, and hope they do not leave a bad review. If you run two stores, multi-channel selling works well right up until the moment your stock levels drift out of sync.</p>
+<p>The standard advice is to pay £30 to £100 a month for a multi-channel inventory app. But these apps often run on fixed polling schedules, meaning they only check stock every 15 to 30 minutes. That delay is where double-selling happens. </p>
+<p>Building a real-time inventory sync between two stores—for example, Shopify and WooCommerce—takes around an hour in n8n. Here is how to set it up properly so a sale on one platform instantly updates the other.</p>
+<h2>The basic architecture: Event-driven sync</h2>
+<p>Do not use scheduled timers to poll your stores for stock changes. If you check stock every ten minutes, you leave a ten-minute window for overselling.</p>
+<p>Instead, use webhooks. When an order is placed on Store A, Store A sends a webhook payload to n8n immediately. n8n extracts the product identifier (SKU), reads the new quantity, and updates the corresponding SKU on Store B.</p>
+<pre><code>[ Store A (Order Created) ] 
+            │ (Webhook)
+            ▼
+   [ n8n Webhook Node ]
+            │
+  [ Extract SKU &amp; Qty ]
+            │
+   [ Find Product ID on Store B ]
+            │
+ [ Update Inventory on Store B ]
+</code></pre>
+<p>For this to work smoothly, you must have identical SKUs across both stores. If <code>T-SHIRT-BLACK-L</code> on Shopify is named <code>TS-BLK-LRG</code> on WooCommerce, the workflow will fail unless you build a translation table. Keep your SKUs strictly standardized.</p>
+<h2>Step 1: Catch the order event</h2>
+<p>Start by creating a scenario where Shopify is Store A and WooCommerce is Store B.</p>
+<ol>
+<li>Create a new workflow in n8n and add a <strong>Webhook</strong> node.</li>
+<li>Set the HTTP Method to <code>POST</code>.</li>
+<li>Copy the Test Webhook URL.</li>
+<li>Go to your Shopify Admin -&gt; Settings -&gt; Notifications -&gt; Webhooks.</li>
+<li>Create a webhook for the event <strong>Order creation</strong>. Paste your n8n URL and set the format to JSON.</li>
+</ol>
+<p>When an order comes through, Shopify sends a large JSON object. The array you need is <code>line_items</code>. Each item in that array contains two critical fields:</p>
+<ul>
+<li><code>sku</code></li>
+<li><code>quantity</code></li>
+</ul>
+<h2>Step 2: Extract line items and match SKUs</h2>
+<p>An order might contain three different items. You need to loop through each item and update Store B individually.</p>
+<p>Add an <strong>Item Lists</strong> node (or a <strong>Code</strong> node) right after the webhook to split out the <code>line_items</code> array into separate items in n8n.</p>
+<p>Next, add a HTTP Request node or the native WooCommerce node to look up the matching item on WooCommerce using its SKU. </p>
+<p>If you use the <strong>WooCommerce</strong> node:</p>
+<ul>
+<li>Resource: <code>Product</code></li>
+<li>Operation: <code>Get All</code></li>
+<li>Filter: Set <code>SKU</code> to <code>{{ $json.sku }}</code></li>
+</ul>
+<p>This returns the internal WooCommerce Product ID and Variation ID needed to update stock.</p>
+<h2>Step 3: Calculate and update the new inventory level</h2>
+<p>Do not simply set Store B&#39;s stock to &quot;Shopify Stock minus Order Quantity.&quot; Store B might already have had a different stock level if your data was slightly out of sync.</p>
+<p>Instead, read the exact remaining stock from Store A after the order was processed, or deduct the ordered quantity from Store B&#39;s current live balance.</p>
+<p>To update WooCommerce via the WooCommerce node:</p>
+<ol>
+<li>Select <strong>Product</strong> -&gt; <strong>Update</strong>.</li>
+<li>Pass the <code>Product ID</code> fetched in Step 2.</li>
+<li>In the fields to update, select <code>Manage Stock</code> (set to <code>true</code>) and <code>Stock Quantity</code>.</li>
+<li>Calculate the new stock level. If WooCommerce currently has 10 units and Shopify just sold 2, set the new value to <code>8</code>.</li>
+</ol>
+<pre><code class="language-javascript">// Example expression inside the WooCommerce update node for Stock Quantity
+{{ $json.current_wc_stock - $node[&quot;Webhook&quot;].json.line_items[0].quantity }}
+</code></pre>
+<p>Now, when an item sells on Shopify, WooCommerce updates within two seconds.</p>
+<h2>Step 4: Make it bi-directional</h2>
+<p>Updating Shopify from WooCommerce requires the exact same structure in reverse:</p>
+<ol>
+<li>Create a webhook in WooCommerce under <strong>Settings -&gt; Advanced -&gt; Webhooks</strong>. Set the topic to <strong>Order created</strong>.</li>
+<li>Point it to a second n8n workflow (or a separate branch).</li>
+<li>Extract the SKU and quantity.</li>
+<li>Use the <strong>Shopify</strong> node in n8n to search for the <code>inventory_item_id</code> by SKU.</li>
+<li>Use the Shopify node&#39;s <strong>Inventory Level -&gt; Set</strong> operation to update the location inventory.</li>
+</ol>
+<h2>What usually goes wrong</h2>
+<p>Building the simple path takes 20 minutes. Handling edge cases takes the rest of the hour. Here are the failure modes that break inventory syncs in production:</p>
+<h3>1. Infinite Sync Loops</h3>
+<p>This is the most dangerous issue. Store A sends a webhook to n8n. n8n updates Store B. Store B sees its stock change, assumes a manual edit happened, and fires a webhook <em>back</em> to n8n to update Store A. Store A updates, fires a webhook to Store B, and your system loops endlessly until API limits are exceeded or stock reaches zero.</p>
+<p><strong>The fix:</strong> Only trigger stock updates on <strong>Order Creation</strong> events, not general <strong>Product Update</strong> events. If you must trigger on product updates, pass a custom tag or use an n8n <strong>Filter</strong> node to ignore changes made by your API user account.</p>
+<h3>2. Missing SKUs</h3>
+<p>If a store owner creates a product on WooCommerce and forgets to add a SKU, the <code>Get All Products by SKU</code> lookup in n8n returns an empty array. The workflow errors out and stops.</p>
+<p><strong>The fix:</strong> Add an <strong>If</strong> node after the lookup step. Check if a matching product ID was returned. If <code>ID is empty</code>, route the workflow to a Slack, Email, or WhatsApp alert step telling you: <em>&quot;Order processed for SKU X, but SKU X does not exist on Store B.&quot;</em></p>
+<h3>3. Overselling During High-Volume Sales</h3>
+<p>If you sell 50 items a minute during a flash sale, webhooks can arrive at n8n out of order. Store B might process Order #104 before Order #103, resulting in incorrect final stock counts.</p>
+<p><strong>The fix:</strong> Make Store A the single source of truth for stock counts, or use an n8n queue (such as Redis/RabbitMQ) if you handle hundreds of orders per hour. For normal store volumes (under 500 orders a day), standard execution handling is sufficient.</p>
+<h2>Limits and operational costs</h2>
+<p>This setup runs comfortably on n8n&#39;s self-hosted free tier or a standard n8n Cloud starter plan. </p>
+<p>The main constraint is API rate limits:</p>
+<ul>
+<li><strong>Shopify</strong> limits REST API calls to 2 requests per second (bucket size 40).</li>
+<li><strong>WooCommerce</strong> host servers vary wildly. A cheap £5/month shared host might block rapid HTTP API calls from your n8n IP address.</li>
+</ul>
+<p>If you run WooCommerce on basic hosting, check your host&#39;s firewall rules to ensure n8n&#39;s IP is not throttled during multi-item order processing.</p>
+<h2>Where this goes next</h2>
+<p>Once you have inventory levels syncing reliably between two stores, you can extend the same n8n logic to handle physical retail POS systems (like Square or Lightspeed) or third-party logistics (3PL) warehouses. </p>
+<p>The structure remains identical: capture the event at the source, match the item by SKU, and update the target system immediately.</p>
+
+    </div>
+    <div class="post-cta">
+      <h3>Want this built for your business?</h3>
+      <p>I build AI agents and automation systems like the ones in this article — in production, not in theory. Book a free 30-minute call and I'll map out what it would take for you.</p>
+      <a class="btn btn-lg btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Free Call</a>
+    </div>
+    <a class="back-link" href="/blog/">← All articles</a>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="/" class="logo" style="margin:0"><span class="logo-dot"></span>Ganiyu Usman Ademola</a>
+        <p>AI &amp; Automation Engineer building agents and workflows that remove manual work for good. Available worldwide, remote.</p>
+        <div class="socials">
+          <a class="soc" href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a class="soc" href="https://github.com/ademola-low-code" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.7C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.14-.24-4.39-1.07-4.39-4.77a3.74 3.74 0 0 1 1-2.6 3.44 3.44 0 0 1 .09-2.56s.84-.27 2.75 1a9.63 9.63 0 0 1 5 0c1.91-1.29 2.75-1 2.75-1a3.44 3.44 0 0 1 .09 2.56 3.74 3.74 0 0 1 1 2.6c0 3.71-2.26 4.53-4.41 4.77a2.4 2.4 0 0 1 .69 1.87v2.77c0 .27.16.59.67.5A10 10 0 0 0 12 2z"/></svg></a>
+          <a class="soc" href="mailto:usmanganiyu1596@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Navigate</h5>
+        <a href="/#work">Featured Work</a>
+        <a href="/#services">Services &amp; Pricing</a>
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h5>Get In Touch</h5>
+        <a href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+        <a href="mailto:usmanganiyu1596@gmail.com?subject=Project%20Enquiry">usmanganiyu1596@gmail.com</a>
+        <a href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.upwork.com/freelancers/~01ed8a8588148146fe" target="_blank" rel="noopener">Upwork</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Ganiyu Usman Ademola</span>
+      <span>Built and automated by hand · Remote, worldwide</span>
+    </div>
+  </div>
+</footer>
+<div class="pill">
+  <div class="pill-in">
+    <a href="/#home"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a>
+    <a href="/#work"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>Work</span></a>
+    <a href="/blog/" class="on"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Blog</span></a>
+    <a href="/#contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact</span></a>
+  </div>
+</div>
+<script src="/assets/js/site.js?v=3" defer></script>
+</body>
+</html>
