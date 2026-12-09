@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="sV623p7vyGP_hwC50UyK5GpEBdG9VdT76B8qMQp-D2Q">
+<title>How to Build an Automated Daily Business Digest with n8n — Ganiyu Usman Ademola</title>
+<meta name="description" content="Learn how to pull sales, pipeline metrics, and support tickets into a single daily email digest every morning using n8n and simple webhooks.">
+<link rel="canonical" href="https://ganiyuusman.netlify.app/blog/how-to-build-an-automated-daily-business-digest-with-n8n/">
+<meta property="og:title" content="How to Build an Automated Daily Business Digest with n8n — Ganiyu Usman Ademola">
+<meta property="og:description" content="Learn how to pull sales, pipeline metrics, and support tickets into a single daily email digest every morning using n8n and simple webhooks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ganiyuusman.netlify.app/blog/how-to-build-an-automated-daily-business-digest-with-n8n/">
+<meta property="og:site_name" content="Ganiyu Usman Ademola">
+<meta property="og:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ganiyu Usman Ademola — I build AI agents that run businesses while you sleep">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta name="theme-color" content="#0C1618">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1618'/%3E%3Ccircle cx='10' cy='16' r='4' fill='%2317A85E'/%3E%3Crect x='16' y='14.5' width='8' height='3' rx='1.5' fill='%2317A85E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Build an Automated Daily Business Digest with n8n — Ganiyu Usman Ademola","description":"Learn how to pull sales, pipeline metrics, and support tickets into a single daily email digest every morning using n8n and simple webhooks.","datePublished":"2026-12-09T00:00:00.000Z","dateModified":"2026-12-09T00:00:00.000Z","author":{"@type":"Person","name":"Ganiyu Usman Ademola","url":"https://ganiyuusman.netlify.app"},"publisher":{"@type":"Person","name":"Ganiyu Usman Ademola"},"mainEntityOfPage":"https://ganiyuusman.netlify.app/blog/how-to-build-an-automated-daily-business-digest-with-n8n/"}</script>
+</head>
+<body>
+<div class="grain"></div>
+<nav id="nav">
+  <a href="/" class="logo"><span class="logo-dot"></span>Ganiyu</a>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+  </ul>
+  <a class="btn btn-sm btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Call</a>
+  <button class="menu-btn" id="menubtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<article class="post">
+  <div class="wrap-narrow">
+    <div class="post-meta">
+      <span class="post-cat">Business Operations</span>
+      <span>9 December 2026</span>
+      <span>·</span>
+      <span>6 min read</span>
+    </div>
+    <h1>How to Build an Automated Daily Business Digest with n8n</h1>
+    <p class="excerpt">Learn how to pull sales, pipeline metrics, and support tickets into a single daily email digest every morning using n8n and simple webhooks.</p>
+    <div class="prose">
+<p>Most founders and managers start their day by opening four browser tabs: Stripe to check yesterday&#39;s revenue, your CRM to see what deals progressed, Zendesk or your support inbox to check unread tickets, and your bank or operational tool to see cash out.</p>
+<p>You spend twenty minutes hunting for numbers across four different dashboards before you answer your first message. Half the time, the dashboards do not match because one reports in UTC and another in your local timezone. </p>
+<p>A daily digest solves this properly. At 07:30 every morning, an automation can query your tools, aggregate yesterday&#39;s key figures into five clean bullet points, format an email, and drop it into your inbox before you make coffee. You read it in sixty seconds on your phone.</p>
+<p>Here is how to build that system using a single n8n workflow.</p>
+<h2>The basic architecture</h2>
+<p>We will build an n8n workflow triggered on a schedule that queries three primary sources:</p>
+<ol>
+<li><strong>Stripe</strong> (or your payment gateway) for gross revenue, net revenue, and refunded amounts from yesterday.</li>
+<li><strong>HubSpot</strong> (or your CRM) for new leads added and deals won yesterday.</li>
+<li><strong>Your helpdesk or email inbox</strong> (Zendesk, Help Scout, or Gmail) for open, unresolved tickets.</li>
+</ol>
+<p>The workflow takes those three outputs, normalises the dates, combines the data in an HTML template, and sends an email via your provider (Gmail, Outlook, or Amazon SES).</p>
+<pre><code>[Schedule Trigger (07:30 Daily)]
+         │
+         ├──&gt; [Stripe: Get Charges Yesterday]
+         │
+         ├──&gt; [HubSpot: Get Leads &amp; Deals Won]
+         │
+         └──&gt; [Helpdesk: Get Open Ticket Count]
+         │
+         ▼
+     [Merge Node (Wait for All)]
+         │
+         ▼
+     [Code Node: Format &amp; Aggregate]
+         │
+         ▼
+     [Send Email Node (HTML)]
+</code></pre>
+<h2>Step 1: Set up the Schedule Trigger and calculate dates</h2>
+<p>Add a <strong>Schedule Trigger</strong> node set to run daily at 07:30. </p>
+<p>The most common trap in daily digests is querying the wrong 24-hour block. If your workflow runs on Tuesday morning, you do not want data from &quot;the last 24 hours&quot; (which would be Monday 07:30 to Tuesday 07:30). You want Monday 00:00:00 to Monday 23:59:59 in your local timezone.</p>
+<p>Place an <strong>Edit Fields (Set)</strong> node right after the trigger to calculate these boundaries using Luxon, which is built into n8n:</p>
+<pre><code class="language-javascript">// Start of yesterday (local time)
+{{ $now.setZone(&#39;Europe/London&#39;).minus({ days: 1 }).startOf(&#39;day&#39;).toUnixInteger() }}
+
+// End of yesterday (local time)
+{{ $now.setZone(&#39;Europe/London&#39;).minus({ days: 1 }).endOf(&#39;day&#39;).toUnixInteger() }}
+</code></pre>
+<p>Stripe expects Unix timestamps in seconds. Most CRMs (like HubSpot) expect ISO-8601 strings or Unix milliseconds. Having these two boundary variables clearly defined makes every API query reliable.</p>
+<h2>Step 2: Fetch yesterday&#39;s sales data</h2>
+<p>Add a <strong>Stripe</strong> node (or an <strong>HTTP Request</strong> node if you use a payment gateway without a native n8n node).</p>
+<ul>
+<li><strong>Resource</strong>: Charge</li>
+<li><strong>Operation</strong>: Get Many</li>
+<li><strong>Return All</strong>: true</li>
+<li><strong>Filters</strong>: <ul>
+<li><code>Created</code>: Greater than or equal to <code>{{ $(&#39;Set Dates&#39;).item.json.yesterdayStartUnix }}</code></li>
+<li><code>Created</code>: Less than or equal to <code>{{ $(&#39;Set Dates&#39;).item.json.yesterdayEndUnix }}</code></li>
+</ul>
+</li>
+</ul>
+<p>If you have a high transaction volume, pass these charges into a <strong>Code</strong> node to compute:</p>
+<ul>
+<li>Total revenue</li>
+<li>Number of successful charges</li>
+<li>Refunded count and total refunded value</li>
+</ul>
+<p>Keep the logic minimal:</p>
+<pre><code class="language-javascript">const charges = $input.all();
+let totalGross = 0;
+let refunded = 0;
+let successCount = 0;
+
+for (const item of charges) {
+  const charge = item.json;
+  if (charge.paid &amp;&amp; !charge.refunded) {
+    totalGross += charge.amount / 100;
+    successCount++;
+  } else if (charge.refunded) {
+    refunded += charge.amount_refunded / 100;
+  }
+}
+
+return {
+  totalGross: totalGross.toFixed(2),
+  successCount,
+  refunded: refunded.toFixed(2),
+  currency: charges[0]?.json.currency?.toUpperCase() || &#39;GBP&#39;
+};
+</code></pre>
+<h2>Step 3: Fetch CRM and pipeline movement</h2>
+<p>Next, add your CRM node. For <strong>HubSpot</strong>:</p>
+<ol>
+<li>Query deals moved to <code>Closed Won</code> with a close date matching yesterday.</li>
+<li>Query new contacts created yesterday.</li>
+</ol>
+<p>If you use a lightweight system like Google Sheets or Airtable for leads, query rows filtered by <code>Created Date = Yesterday</code>. When I built StayEase—a hotel guest-request system using six n8n workflows and a single Google Sheet—we pulled pending maintenance logs into a similar daily rundown for the head of housekeeping using straightforward sheet filters.</p>
+<p>Return an object containing:</p>
+<ul>
+<li><code>newLeads</code>: count</li>
+<li><code>dealsWon</code>: count</li>
+<li><code>dealValue</code>: total sum of deals closed</li>
+</ul>
+<h2>Step 4: Fetch your unresolved support queue</h2>
+<p>For operational health, you do not just want historical stats from yesterday; you want to know what fires you are walking into this morning.</p>
+<p>Query your ticketing tool (or use the <strong>Gmail</strong> / <strong>IMAP</strong> node) to count tickets that have:</p>
+<ul>
+<li>Status = <code>Open</code> or <code>Pending</code></li>
+<li>Created date older than 24 hours (your backlog)</li>
+</ul>
+<p>This prevents surprises. You see revenue first, but you also see if your team is carrying twelve unresolved complaints into the morning standup.</p>
+<h2>Step 5: Merge and format the email</h2>
+<p>Use a <strong>Merge</strong> node set to &quot;Combine&quot; to wait until Stripe, HubSpot, and your support queue have all finished executing.</p>
+<p>Pass that merged data into a final <strong>Send Email</strong> node. Avoid building dense, over-styled HTML templates. Plain HTML with simple inline CSS renders reliably on mobile devices and loads instantly.</p>
+<p>Use a structured format:</p>
+<pre><code class="language-html">&lt;h3&gt;Daily Business Digest: {{ $now.setZone(&#39;Europe/London&#39;).minus({ days: 1 }).toFormat(&#39;dd LLL yyyy&#39;) }}&lt;/h3&gt;
+
+&lt;p&gt;&lt;strong&gt;Revenue &amp; Sales&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Gross Revenue: £{{ $json.totalGross }} ({{ $json.successCount }} transactions)&lt;/li&gt;
+  &lt;li&gt;Refunds: £{{ $json.refunded }}&lt;/li&gt;
+  &lt;li&gt;New Deals Won: {{ $json.dealsWon }} (£{{ $json.dealValue }})&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;Pipeline &amp; Leads&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;New Inbound Leads: {{ $json.newLeads }}&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;Operations &amp; Support&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Open Support Tickets: {{ $json.openTickets }}&lt;/li&gt;
+  &lt;li&gt;Tickets &gt; 24h Old: {{ $json.staleTickets }}&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<p>Set the recipient to your personal address, or your leadership team&#39;s internal Slack or Google Group.</p>
+<h2>What usually goes wrong</h2>
+<h3>1. Timezone mismatches between APIs</h3>
+<p>This is the single most common failure mode. n8n runs on the timezone of the server hosting it (often UTC by default in Docker containers). If your server is on UTC, your business operates in London (GMT/BST), and Stripe filters on raw UTC timestamps, your numbers will drift by an hour during daylight savings. Always set the explicit timezone directly inside the Luxon expressions (<code>.setZone(&#39;Europe/London&#39;)</code>) instead of relying on <code>$now</code> defaults.</p>
+<h3>2. The workflow fails when there are zero sales</h3>
+<p>If you have a quiet day (or a Sunday) where Stripe returns zero charges, the Stripe node does not output an error; it outputs an empty list (<code>[]</code>). A downstream Code node that assumes <code>charges[0].json.amount</code> exists will throw a <code>TypeError: Cannot read property of undefined</code> and crash the execution. Your morning email will not arrive. Always use defensive checks (such as optional chaining <code>?.</code> and fallback values) in your code nodes so empty days still produce a clean &quot;Gross Revenue: £0.00&quot; email.</p>
+<h3>3. Rate limiting on bulk queries</h3>
+<p>If you pull raw lists of contacts, orders, and tickets every morning, you can hit API rate limits if your database has tens of thousands of records. Never fetch all historical records and filter them in n8n. Use the source API&#39;s native query parameters (such as <code>created_at_min</code> and <code>created_at_max</code>) to ensure you only ever retrieve the records generated within that 24-hour window.</p>
+<h2>Where to take it next</h2>
+<p>Once this runs cleanly, avoid the urge to add thirty metrics. A daily digest works because it is short enough to digest before you sit at your desk.</p>
+<p>If you want to expand it, add a conditional alert rule: if open tickets exceed ten, or if yesterday&#39;s revenue is 50% below your 7-day average, turn that bullet point red or post a notification to a priority Slack channel. Keep the core email simple, predictable, and quiet.</p>
+
+    </div>
+    <div class="post-cta">
+      <h3>Want this built for your business?</h3>
+      <p>I build AI agents and automation systems like the ones in this article — in production, not in theory. Book a free 30-minute call and I'll map out what it would take for you.</p>
+      <a class="btn btn-lg btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Free Call</a>
+    </div>
+    <a class="back-link" href="/blog/">← All articles</a>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="/" class="logo" style="margin:0"><span class="logo-dot"></span>Ganiyu Usman Ademola</a>
+        <p>AI &amp; Automation Engineer building agents and workflows that remove manual work for good. Available worldwide, remote.</p>
+        <div class="socials">
+          <a class="soc" href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a class="soc" href="https://github.com/ademola-low-code" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.7C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.14-.24-4.39-1.07-4.39-4.77a3.74 3.74 0 0 1 1-2.6 3.44 3.44 0 0 1 .09-2.56s.84-.27 2.75 1a9.63 9.63 0 0 1 5 0c1.91-1.29 2.75-1 2.75-1a3.44 3.44 0 0 1 .09 2.56 3.74 3.74 0 0 1 1 2.6c0 3.71-2.26 4.53-4.41 4.77a2.4 2.4 0 0 1 .69 1.87v2.77c0 .27.16.59.67.5A10 10 0 0 0 12 2z"/></svg></a>
+          <a class="soc" href="mailto:usmanganiyu1596@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Navigate</h5>
+        <a href="/#work">Featured Work</a>
+        <a href="/#services">Services &amp; Pricing</a>
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h5>Get In Touch</h5>
+        <a href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+        <a href="mailto:usmanganiyu1596@gmail.com?subject=Project%20Enquiry">usmanganiyu1596@gmail.com</a>
+        <a href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.upwork.com/freelancers/~01ed8a8588148146fe" target="_blank" rel="noopener">Upwork</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Ganiyu Usman Ademola</span>
+      <span>Built and automated by hand · Remote, worldwide</span>
+    </div>
+  </div>
+</footer>
+<div class="pill">
+  <div class="pill-in">
+    <a href="/#home"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a>
+    <a href="/#work"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>Work</span></a>
+    <a href="/blog/" class="on"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Blog</span></a>
+    <a href="/#contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact</span></a>
+  </div>
+</div>
+<script src="/assets/js/site.js?v=3" defer></script>
+</body>
+</html>
