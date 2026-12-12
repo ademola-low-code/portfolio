@@ -25,7 +25,7 @@ Topics you add by hand are used first.
 - [x] How can I automate the handover between my sales and support teams?
 - [x] How do I keep stock levels in sync across two online stores?
 - [x] How can I get a daily summary of my business in my inbox every morning?
-- [ ] How do I route urgent customer complaints to the right person instantly?
+- [x] How do I route urgent customer complaints to the right person instantly?
 - [ ] How can a small clinic automate appointment booking without expensive software?
 - [ ] How do I turn customer messages into support tickets automatically?
 - [ ] How can I follow up with every lead without hiring anyone?
@@ -114,4 +114,12 @@ Topics you add by hand are used first.
 - [ ] Best practices for AI Agent workflows in n8n: approvals, error handling and testing in production?
 - [ ] How much RAM does your self-hosted n8n actually need?
 - [ ] Zero outside organisations ran my n8n check this week. What turns one test into a habit?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] Enterprise AI agent platforms in 2027: where should automation end and coordination begin?
+- [ ] How do you manage and monitor multiple AI-powered workflows?
+- [ ] Not every n8n workflow needs an AI Agent. Are we overusing them?
+- [ ] Would you let an AI agent modify your production n8n workflows without approval?
+- [ ] What's the one n8n failure you'd genuinely pay to never deal with again?
+- [ ] How to pre-validate bulk email lists with n8n and Apify?
+- [ ] How do you structure outbound voice AI call workflows with compliance guards?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
