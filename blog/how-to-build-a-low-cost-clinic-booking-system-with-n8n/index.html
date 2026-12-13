@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="sV623p7vyGP_hwC50UyK5GpEBdG9VdT76B8qMQp-D2Q">
+<title>How to Build a Low-Cost Clinic Booking System with n8n — Ganiyu Usman Ademola</title>
+<meta name="description" content="Build an automated, double-booking-proof clinic appointment system using n8n, Google Calendar, and forms without recurring software subscriptions.">
+<link rel="canonical" href="https://ganiyuusman.netlify.app/blog/how-to-build-a-low-cost-clinic-booking-system-with-n8n/">
+<meta property="og:title" content="How to Build a Low-Cost Clinic Booking System with n8n — Ganiyu Usman Ademola">
+<meta property="og:description" content="Build an automated, double-booking-proof clinic appointment system using n8n, Google Calendar, and forms without recurring software subscriptions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ganiyuusman.netlify.app/blog/how-to-build-a-low-cost-clinic-booking-system-with-n8n/">
+<meta property="og:site_name" content="Ganiyu Usman Ademola">
+<meta property="og:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ganiyu Usman Ademola — I build AI agents that run businesses while you sleep">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta name="theme-color" content="#0C1618">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1618'/%3E%3Ccircle cx='10' cy='16' r='4' fill='%2317A85E'/%3E%3Crect x='16' y='14.5' width='8' height='3' rx='1.5' fill='%2317A85E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Build a Low-Cost Clinic Booking System with n8n — Ganiyu Usman Ademola","description":"Build an automated, double-booking-proof clinic appointment system using n8n, Google Calendar, and forms without recurring software subscriptions.","datePublished":"2026-12-13T00:00:00.000Z","dateModified":"2026-12-13T00:00:00.000Z","author":{"@type":"Person","name":"Ganiyu Usman Ademola","url":"https://ganiyuusman.netlify.app"},"publisher":{"@type":"Person","name":"Ganiyu Usman Ademola"},"mainEntityOfPage":"https://ganiyuusman.netlify.app/blog/how-to-build-a-low-cost-clinic-booking-system-with-n8n/"}</script>
+</head>
+<body>
+<div class="grain"></div>
+<nav id="nav">
+  <a href="/" class="logo"><span class="logo-dot"></span>Ganiyu</a>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+  </ul>
+  <a class="btn btn-sm btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Call</a>
+  <button class="menu-btn" id="menubtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<article class="post">
+  <div class="wrap-narrow">
+    <div class="post-meta">
+      <span class="post-cat">Healthcare</span>
+      <span>13 December 2026</span>
+      <span>·</span>
+      <span>6 min read</span>
+    </div>
+    <h1>How to Build a Low-Cost Clinic Booking System with n8n</h1>
+    <p class="excerpt">Build an automated, double-booking-proof clinic appointment system using n8n, Google Calendar, and forms without recurring software subscriptions.</p>
+    <div class="prose">
+<p>Most clinic software packages charge between £40 and £120 per practitioner every month. If you run a small practice with two physios, a receptionist, and an acupuncturist, you are easily spending over £150 a month just to let patients pick a time on a screen.</p>
+<p>Worse, these platforms tend to be rigid. They lock your patient records inside their proprietary dashboards, charge extra for SMS notifications, and make it awkward to export your own schedule if you decide to leave.</p>
+<p>You do not need dedicated clinic management software to take bookings online. If you already use Google Workspace, you can build a reliable, self-hosted booking engine using n8n, Google Calendar, and a basic web form. It costs virtually nothing to run, keeps full ownership of your schedule, and stops double-bookings before they happen.</p>
+<h2>The core architecture</h2>
+<p>A stable booking flow relies on three distinct layers:</p>
+<ol>
+<li><strong>The intake form:</strong> A patient-facing form embedded on your site (Tally or Typeform work best because they handle hidden fields and redirects smoothly).</li>
+<li><strong>The logic engine:</strong> An n8n workflow that validates the requested time, checks existing commitments, and creates the calendar events.</li>
+<li><strong>The database and calendar:</strong> A secondary Google Calendar dedicated strictly to &quot;Pending Holds&quot; alongside your primary clinical calendar.</li>
+</ol>
+<p>Many people try to check availability by reading free/busy times directly inside the form using client-side plugins. That fails the moment two people open the form at the same time. The validation must happen server-side inside your workflow at the exact second the submit button is pressed.</p>
+<pre><code>[Patient Submits Form]
+         │
+         ▼
+[n8n Webhook Trigger]
+         │
+         ▼
+[Check Google Calendar for Collisions]
+   ├── Conflict Found? ──► [Send &quot;Slot Taken&quot; Email + Reset Link]
+   │
+   └── Slot Open?
+         │
+         ▼
+   [Create Google Calendar Event (Status: Confirmed)]
+         │
+         ▼
+   [Append Row to Patient Log in Google Sheets]
+         │
+         ▼
+   [Send Confirmation Email to Patient &amp; Clinic]
+</code></pre>
+<h2>Step 1: Set up your booking rules in n8n</h2>
+<p>When an appointment form is submitted, your webhook receives a payload containing the patient&#39;s name, email, phone number, the practitioner requested, and the desired date and start time.</p>
+<p>Before you write anything to your primary calendar, your workflow must inspect the practitioner&#39;s diary for conflicts. </p>
+<p>In n8n, add a <strong>Google Calendar</strong> node:</p>
+<ul>
+<li><strong>Resource:</strong> Event</li>
+<li><strong>Operation:</strong> Get All</li>
+<li><strong>Calendar:</strong> Select the practitioner&#39;s calendar ID.</li>
+<li><strong>Time Min:</strong> Set to the patient&#39;s requested start time minus your turnaround buffer (e.g., 10 minutes prior).</li>
+<li><strong>Time Max:</strong> Set to the requested end time plus your cleanup buffer.</li>
+</ul>
+<p>If this node returns any events that are not marked as &quot;Free&quot; or &quot;Cancelled&quot;, the requested slot is no longer available.</p>
+<h2>Step 2: Handling race conditions with slot verification</h2>
+<p>The biggest risk in home-grown booking systems is the race condition: Patient A and Patient B both select 10:00 AM on Tuesday. Patient A submits at 09:14:02. Patient B submits at 09:14:04.</p>
+<p>To prevent both from being booked, your workflow needs an atomic check. Here is the JavaScript you place inside a <strong>Code Node</strong> directly after your Google Calendar search node:</p>
+<pre><code class="language-javascript">const events = $input.all();
+const requestedStart = new Date($json.body.appointment_start).getTime();
+const requestedEnd = new Date($json.body.appointment_end).getTime();
+
+// Check if any returned event overlaps with the requested window
+const hasConflict = events.some(item =&gt; {
+  if (!item.json.start) return false;
+  
+  const eventStart = new Date(item.json.start.dateTime || item.json.start.date).getTime();
+  const eventEnd = new Date(item.json.end.dateTime || item.json.end.date).getTime();
+
+  return (requestedStart &lt; eventEnd &amp;&amp; requestedEnd &gt; eventStart);
+});
+
+return [{
+  json: {
+    slotAvailable: !hasConflict,
+    patientEmail: $json.body.email,
+    patientName: $json.body.name,
+    start: $json.body.appointment_start,
+    end: $json.body.appointment_end
+  }
+}];
+</code></pre>
+<p>Route the output into an <strong>If Node</strong> checking <code>{{ $json.slotAvailable }} === true</code>. </p>
+<p>If <code>false</code>, route directly to an email node that immediately notifies the patient: <em>&quot;Sorry, that slot was just taken. Click here to pick another time.&quot;</em> </p>
+<p>If <code>true</code>, proceed immediately to create the event. Because n8n processes incoming executions sequentially per worker, the first execution creates the event in Google Calendar, which causes the second execution (two seconds later) to detect the conflict and decline the second patient.</p>
+<h2>Step 3: Write to Calendar and capture the booking</h2>
+<p>Once the slot is cleared, configure a <strong>Google Calendar</strong> node to create the event:</p>
+<ul>
+<li><strong>Summary:</strong> <code>[Appt] {{ $json.patientName }} - Initial Consultation</code></li>
+<li><strong>Description:</strong> Include the patient&#39;s phone number, reason for visit, and intake notes.</li>
+<li><strong>Start Time:</strong> <code>{{ $json.start }}</code></li>
+<li><strong>End Time:</strong> <code>{{ $json.end }}</code></li>
+<li><strong>Attendees:</strong> Include the patient&#39;s email address. Google Calendar will automatically generate an invite with an <code>.ics</code> file so the booking lands on their phone&#39;s native calendar.</li>
+</ul>
+<p>Next, append the transaction to a master Google Sheet or your internal CRM. When I built the PE-RAS clinic booking system, having this structured record outside the calendar was essential. It served as the central source of truth for downstream actions—triggering automated reminder sequences 24 hours and 2 hours before the appointment via email and WhatsApp.</p>
+<h2>What usually goes wrong</h2>
+<p>When clinics build this themselves, the system usually works for three days and then drops a booking. Here are the failure modes that cause that.</p>
+<h3>1. Timezone offset mismatches</h3>
+<p>This is the most common bug. A patient books 14:00. The web form submits an ISO string in UTC (<code>14:00:00Z</code>). Your clinic is in London during British Summer Time (BST), which is UTC+1. </p>
+<p>If n8n does not explicitly convert the time into the clinic&#39;s local timezone before querying Google Calendar, the system checks 14:00 UTC (15:00 local time). The calendar appears clear, the slot is confirmed, and the patient turns up an hour before the practitioner is expecting them. </p>
+<p><em>Fix:</em> Force all dates through a <strong>Date &amp; Time</strong> node in n8n. Explicitly set both the input format and the target timezone (e.g., <code>Europe/London</code>) before passing timestamps to the Google Calendar node.</p>
+<h3>2. Not accounting for buffer times</h3>
+<p>A 30-minute consultation is never just 30 minutes. The patient takes three minutes to put their coat on, and the practitioner needs five minutes to sanitize the bed and write clinical notes.</p>
+<p>If an appointment ends at 11:30 and your workflow allows the next patient to book at 11:30, your clinic will run 40 minutes late by lunchtime. Add your buffer directly into the calculation inside n8n: calculate the slot end time as <code>requested_duration + 15 minutes</code> when blocking out the clinician&#39;s calendar.</p>
+<h3>3. All-day calendar entries breaking the conflict check</h3>
+<p>Clinicians often block out time off by creating an &quot;All-day&quot; event in Google Calendar called &quot;Annual Leave&quot; or &quot;Training&quot;. </p>
+<p>Google stores all-day events using date strings (<code>2024-11-14</code>) rather than ISO timestamp strings (<code>2024-11-14T09:00:00Z</code>). If your conflict logic expects a <code>dateTime</code> property, it will return <code>undefined</code>, skip the entry, and allow a patient to book right in the middle of the practitioner&#39;s holiday. </p>
+<p>Ensure your validation script checks both <code>item.json.start.dateTime</code> and <code>item.json.start.date</code>.</p>
+<h2>Where this hits its limits</h2>
+<p>This setup is ideal for independent practitioners, physiotherapists, therapists, and micro-clinics doing up to 40 bookings a day. It costs only the price of your n8n hosting (which can be as low as £5 a month on a basic VPS, or free on your own office hardware).</p>
+<p>However, it has hard boundaries:</p>
+<ul>
+<li><strong>Complex practitioner swaps:</strong> If you have 10 practitioners who rotate across three physical treatment rooms, managing room conflicts alongside staff calendars in n8n requires a relational database (like Supabase or PostgreSQL) rather than simple Google Calendar checks.</li>
+<li><strong>Card-on-file cancellation fees:</strong> If you need to authorise and hold credit card details without charging them immediately (to charge late fees), you will need to add Stripe Elements and a webhook handler to manage Stripe Customers and SetupIntents.</li>
+</ul>
+<p>If your clinic simply needs reliable online booking without giving 5% of its turnover to a software vendor, start with this. You own the workflow, you own the patient list, and you can change the rules whenever you like.</p>
+
+    </div>
+    <div class="post-cta">
+      <h3>Want this built for your business?</h3>
+      <p>I build AI agents and automation systems like the ones in this article — in production, not in theory. Book a free 30-minute call and I'll map out what it would take for you.</p>
+      <a class="btn btn-lg btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Free Call</a>
+    </div>
+    <a class="back-link" href="/blog/">← All articles</a>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="/" class="logo" style="margin:0"><span class="logo-dot"></span>Ganiyu Usman Ademola</a>
+        <p>AI &amp; Automation Engineer building agents and workflows that remove manual work for good. Available worldwide, remote.</p>
+        <div class="socials">
+          <a class="soc" href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a class="soc" href="https://github.com/ademola-low-code" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.7C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.14-.24-4.39-1.07-4.39-4.77a3.74 3.74 0 0 1 1-2.6 3.44 3.44 0 0 1 .09-2.56s.84-.27 2.75 1a9.63 9.63 0 0 1 5 0c1.91-1.29 2.75-1 2.75-1a3.44 3.44 0 0 1 .09 2.56 3.74 3.74 0 0 1 1 2.6c0 3.71-2.26 4.53-4.41 4.77a2.4 2.4 0 0 1 .69 1.87v2.77c0 .27.16.59.67.5A10 10 0 0 0 12 2z"/></svg></a>
+          <a class="soc" href="mailto:usmanganiyu1596@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Navigate</h5>
+        <a href="/#work">Featured Work</a>
+        <a href="/#services">Services &amp; Pricing</a>
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h5>Get In Touch</h5>
+        <a href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+        <a href="mailto:usmanganiyu1596@gmail.com?subject=Project%20Enquiry">usmanganiyu1596@gmail.com</a>
+        <a href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.upwork.com/freelancers/~01ed8a8588148146fe" target="_blank" rel="noopener">Upwork</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Ganiyu Usman Ademola</span>
+      <span>Built and automated by hand · Remote, worldwide</span>
+    </div>
+  </div>
+</footer>
+<div class="pill">
+  <div class="pill-in">
+    <a href="/#home"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a>
+    <a href="/#work"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>Work</span></a>
+    <a href="/blog/" class="on"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Blog</span></a>
+    <a href="/#contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact</span></a>
+  </div>
+</div>
+<script src="/assets/js/site.js?v=3" defer></script>
+</body>
+</html>

@@ -26,7 +26,7 @@ Topics you add by hand are used first.
 - [x] How do I keep stock levels in sync across two online stores?
 - [x] How can I get a daily summary of my business in my inbox every morning?
 - [x] How do I route urgent customer complaints to the right person instantly?
-- [ ] How can a small clinic automate appointment booking without expensive software?
+- [x] How can a small clinic automate appointment booking without expensive software?
 - [ ] How do I turn customer messages into support tickets automatically?
 - [ ] How can I follow up with every lead without hiring anyone?
 - [ ] How do I know whether to automate a task or hire someone for it?
@@ -122,4 +122,8 @@ Topics you add by hand are used first.
 - [ ] What's the one n8n failure you'd genuinely pay to never deal with again?
 - [ ] How to pre-validate bulk email lists with n8n and Apify?
 - [ ] How do you structure outbound voice AI call workflows with compliance guards?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] How do you keep a Google Sheet column contract in sync with workflow JSON in a repo?
+- [ ] Same webhook arrives 3 times: is Remove Duplicates enough, or do you put a unique key in the database?
+- [ ] If you run n8n for clients, would you send them this once a month?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
