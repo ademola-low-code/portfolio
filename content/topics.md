@@ -27,7 +27,7 @@ Topics you add by hand are used first.
 - [x] How can I get a daily summary of my business in my inbox every morning?
 - [x] How do I route urgent customer complaints to the right person instantly?
 - [x] How can a small clinic automate appointment booking without expensive software?
-- [ ] How do I turn customer messages into support tickets automatically?
+- [x] How do I turn customer messages into support tickets automatically?
 - [ ] How can I follow up with every lead without hiring anyone?
 - [ ] How do I know whether to automate a task or hire someone for it?
 - [ ] How can I generate and send branded invoices automatically?
@@ -127,3 +127,11 @@ Topics you add by hand are used first.
 - [ ] Same webhook arrives 3 times: is Remove Duplicates enough, or do you put a unique key in the database?
 - [ ] If you run n8n for clients, would you send them this once a month?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] Anyone using an AI app builder with n8n agent output for a small personal tool?
+- [ ] Your n8n workflows respect the API rate limit. So why are you still getting 429s?
+- [ ] How to test Retry On Fail and duplicate webhooks without charging a card?
+- [ ] What is the biggest challenge you've faced when building reliable n8n workflows?
+- [ ] After a human denies an AI Agent action, should it be allowed to try another way?
+- [ ] When your n8n AI agent says "done" but the action didn't really happen, how do you find out?
+- [ ] Https://learn.n8n.io/ is down?
+- [ ] Your AI agent hit its iteration limit. But did it actually stop?
