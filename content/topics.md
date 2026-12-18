@@ -29,7 +29,7 @@ Topics you add by hand are used first.
 - [x] How can a small clinic automate appointment booking without expensive software?
 - [x] How do I turn customer messages into support tickets automatically?
 - [x] How can I follow up with every lead without hiring anyone?
-- [ ] How do I know whether to automate a task or hire someone for it?
+- [x] How do I know whether to automate a task or hire someone for it?
 - [ ] How can I generate and send branded invoices automatically?
 - [ ] How do I give an AI agent access to my live business data safely?
 - [ ] How can I stop my team copying the same data between apps all day?
@@ -136,4 +136,9 @@ Topics you add by hand are used first.
 - [ ] Https://learn.n8n.io/ is down?
 - [ ] Your AI agent hit its iteration limit. But did it actually stop?
 - [ ] The better your automations run, the less your client sees you. How do you prove the invisible work?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] Running AI agents for clients: do you charge for keeping them working, and what does the client see?
+- [ ] How do you prevent an AI agent from executing an action that wasn’t explicitly authorized?
+- [ ] How Can n8n Help Automate Business Operations?
+- [ ] A customer changes the time of a booking: what ties the new request to the first one?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
