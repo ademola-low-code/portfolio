@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ganiyuusman.netlify.app/</loc><priority>1.0</priority></url>
   <url><loc>https://ganiyuusman.netlify.app/blog/</loc><priority>0.8</priority></url>
+  <url><loc>https://ganiyuusman.netlify.app/blog/how-to-generate-and-send-branded-invoices-automatically/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
   <url><loc>https://ganiyuusman.netlify.app/blog/when-to-automate-vs-hire-a-practical-decision-framework/</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://ganiyuusman.netlify.app/blog/how-to-build-an-automated-lead-follow-up-system-with-n8n/</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://ganiyuusman.netlify.app/blog/how-to-turn-customer-messages-into-support-tickets-with-n8n/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>

@@ -30,7 +30,7 @@ Topics you add by hand are used first.
 - [x] How do I turn customer messages into support tickets automatically?
 - [x] How can I follow up with every lead without hiring anyone?
 - [x] How do I know whether to automate a task or hire someone for it?
-- [ ] How can I generate and send branded invoices automatically?
+- [x] How can I generate and send branded invoices automatically?
 - [ ] How do I give an AI agent access to my live business data safely?
 - [ ] How can I stop my team copying the same data between apps all day?
 - [ ] Has anyone wired an AI site builder into an n8n workflow for new landing pages?
@@ -142,3 +142,11 @@ Topics you add by hand are used first.
 - [ ] How Can n8n Help Automate Business Operations?
 - [ ] A customer changes the time of a booking: what ties the new request to the first one?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] How would you sync stock levels from a supplier sheet to a storefront without overwriting manual edits?
+- [ ] For human approval in n8n, do you prefer the Wait form or Slack Send and Wait for Response?
+- [ ] The last time an n8n workflow failed on you and you found out late, what happened?
+- [ ] How do you monitor client automation workflows?
+- [ ] How would you automate monthly marketing report delivery to a client?
+- [ ] How do you handle webhook failures, retries, and delayed execution in n8n?
+- [ ] How to securely identify saved Telegram credentials in n8n Cloud?
+- [ ] How do you verify supplier contact routes from trade directories in n8n?

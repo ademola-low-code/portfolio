@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="sV623p7vyGP_hwC50UyK5GpEBdG9VdT76B8qMQp-D2Q">
+<title>How to Generate and Send Branded Invoices Automatically — Ganiyu Usman Ademola</title>
+<meta name="description" content="Learn how to generate branded PDF invoices from spreadsheets or CRMs and send them automatically using free tools and n8n.">
+<link rel="canonical" href="https://ganiyuusman.netlify.app/blog/how-to-generate-and-send-branded-invoices-automatically/">
+<meta property="og:title" content="How to Generate and Send Branded Invoices Automatically — Ganiyu Usman Ademola">
+<meta property="og:description" content="Learn how to generate branded PDF invoices from spreadsheets or CRMs and send them automatically using free tools and n8n.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ganiyuusman.netlify.app/blog/how-to-generate-and-send-branded-invoices-automatically/">
+<meta property="og:site_name" content="Ganiyu Usman Ademola">
+<meta property="og:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ganiyu Usman Ademola — I build AI agents that run businesses while you sleep">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta name="theme-color" content="#0C1618">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1618'/%3E%3Ccircle cx='10' cy='16' r='4' fill='%2317A85E'/%3E%3Crect x='16' y='14.5' width='8' height='3' rx='1.5' fill='%2317A85E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Generate and Send Branded Invoices Automatically — Ganiyu Usman Ademola","description":"Learn how to generate branded PDF invoices from spreadsheets or CRMs and send them automatically using free tools and n8n.","datePublished":"2026-12-20T00:00:00.000Z","dateModified":"2026-12-20T00:00:00.000Z","author":{"@type":"Person","name":"Ganiyu Usman Ademola","url":"https://ganiyuusman.netlify.app"},"publisher":{"@type":"Person","name":"Ganiyu Usman Ademola"},"mainEntityOfPage":"https://ganiyuusman.netlify.app/blog/how-to-generate-and-send-branded-invoices-automatically/"}</script>
+</head>
+<body>
+<div class="grain"></div>
+<nav id="nav">
+  <a href="/" class="logo"><span class="logo-dot"></span>Ganiyu</a>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+  </ul>
+  <a class="btn btn-sm btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Call</a>
+  <button class="menu-btn" id="menubtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<article class="post">
+  <div class="wrap-narrow">
+    <div class="post-meta">
+      <span class="post-cat">Business Operations</span>
+      <span>20 December 2026</span>
+      <span>·</span>
+      <span>5 min read</span>
+    </div>
+    <h1>How to Generate and Send Branded Invoices Automatically</h1>
+    <p class="excerpt">Learn how to generate branded PDF invoices from spreadsheets or CRMs and send them automatically using free tools and n8n.</p>
+    <div class="prose">
+<p>Manually creating invoices takes time, but the real cost is delayed payment. You finish a job, forget to draft the invoice until Friday, wait for your client&#39;s accounts team to process it, and suddenly a 14-day payment term becomes 30 days.</p>
+<p>Most small business owners try to fix this by using paid accounting software with built-in invoicing. That works well until you want a custom layout, custom line items pulled from a CRM, or automated multi-channel delivery. Paying £30 a month just to send five custom PDFs is unnecessary.</p>
+<p>You can build your own automated invoicing engine using a spreadsheet or CRM trigger, an HTML template, and n8n. It generates branded PDF invoices automatically and sends them to the client the moment a deal closes or a project marks complete.</p>
+<h2>How the system fits together</h2>
+<p>The architecture is simple:</p>
+<ol>
+<li><strong>Trigger:</strong> A new row in Google Sheets, a tag change in your CRM (like HubSpot or Pipedrive), or a webhook from your store.</li>
+<li><strong>Data Fetching:</strong> Pulling line items, client tax details, and terms.</li>
+<li><strong>PDF Generation:</strong> Populating an HTML template with dynamic data and rendering it to PDF.</li>
+<li><strong>Delivery:</strong> Emailing the PDF as an attachment via Gmail or SMTP, and optionally sending a copy to a Slack channel or cloud folder.</li>
+</ol>
+<p>I built a system like this for an agency client dealing with late payments. By automating the creation and delivery of branded PDFs alongside scheduled payment reminders, we brought their late invoices down to zero over a five-month period.</p>
+<h2>Step 1: Create your HTML invoice template</h2>
+<p>Do not try to build invoice PDFs from scratch using heavy code libraries. The cleanest method is standard HTML and CSS. You can design exact layouts, insert your logo image via a URL, and handle multi-page documents easily.</p>
+<p>Create your invoice template as an HTML file. Use simple CSS (flexbox and fixed tables work best). Mark dynamic fields with double curly braces:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; color: #333; margin: 40px; }
+    .header { display: flex; justify-content: space-between; border-bottom: 2px solid #eee; padding-bottom: 20px; }
+    .logo { max-width: 150px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+    .total { font-weight: bold; text-align: right; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;header&quot;&gt;
+    &lt;img src=&quot;https://yourdomain.com/logo.png&quot; class=&quot;logo&quot; alt=&quot;Company Logo&quot; /&gt;
+    &lt;div&gt;
+      &lt;h2&gt;INVOICE&lt;/h2&gt;
+      &lt;p&gt;Invoice #: {{invoice_number}}&lt;/p&gt;
+      &lt;p&gt;Date: {{date}}&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;div style=&quot;margin-top: 20px;&quot;&gt;
+    &lt;strong&gt;Billed To:&lt;/strong&gt;&lt;br /&gt;
+    {{client_name}}&lt;br /&gt;
+    {{client_email}}
+  &lt;/div&gt;
+
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Description&lt;/th&gt;
+        &lt;th&gt;Qty&lt;/th&gt;
+        &lt;th&gt;Price&lt;/th&gt;
+        &lt;th&gt;Amount&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      {{#items}}
+      &lt;tr&gt;
+        &lt;td&gt;{{description}}&lt;/td&gt;
+        &lt;td&gt;{{quantity}}&lt;/td&gt;
+        &lt;td&gt;£{{unit_price}}&lt;/td&gt;
+        &lt;td&gt;£{{total_price}}&lt;/td&gt;
+      &lt;/tr&gt;
+      {{/items}}
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+
+  &lt;h3 class=&quot;total&quot;&gt;Total Due: £{{grand_total}}&lt;/h3&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Save this HTML code. You will paste it directly into your n8n workflow.</p>
+<h2>Step 2: Set up the n8n workflow</h2>
+<p>Here is how to set up the n8n nodes to process the invoice data and output a file.</p>
+<h3>1. Trigger Node</h3>
+<p>Use the <strong>Google Sheets Trigger</strong> set to &quot;Row Added&quot; or a <strong>Webhook</strong> node coming from your CRM. The payload must contain the client&#39;s email, name, item details, and total amount.</p>
+<h3>2. Code Node (Format the Data)</h3>
+<p>Before injecting data into the HTML, ensure currency values have two decimal places (e.g., <code>150.00</code> instead of <code>150</code>) and formatted dates.</p>
+<pre><code class="language-javascript">const item = $json;
+
+return {
+  invoice_number: item.invoice_id || &#39;INV-&#39; + Math.floor(1000 + Math.random() * 9000),
+  date: new Date().toLocaleDateString(&#39;en-GB&#39;),
+  client_name: item.client_name,
+  client_email: item.client_email,
+  description: item.service_rendered,
+  quantity: 1,
+  unit_price: Number(item.amount).toFixed(2),
+  grand_total: Number(item.amount).toFixed(2)
+};
+</code></pre>
+<h3>3. Generate HTML</h3>
+<p>Pass the output of the Code node into a <strong>Code</strong> or <strong>Set</strong> node that reads your HTML template and replaces placeholders with values from the previous step. If you use Mustache syntax for arrays (like multiple line items), you can run a simple <code>.replace()</code> script or use the Handlebars library inside n8n.</p>
+<h3>4. Convert HTML to PDF</h3>
+<p>To turn HTML into a binary PDF file without paying for external rendering APIs, use one of two methods:</p>
+<ul>
+<li><strong>Gotenberg / Puppeteer Instance:</strong> If self-hosting n8n on Docker, spin up a companion container running Gotenberg. It takes raw HTML via an HTTP Request node and returns a binary PDF file in milliseconds.</li>
+<li><strong>HTML-to-PDF APIs:</strong> If using n8n Cloud, use standard services like APITemplate.io or HTML2PDF via an HTTP Request node.</li>
+</ul>
+<h3>5. Send Email with Attachment</h3>
+<p>Add the <strong>Gmail</strong> or <strong>Email Read Write (SMTP)</strong> node:</p>
+<ul>
+<li>Set <strong>Resource</strong> to Message and <strong>Operation</strong> to Send.</li>
+<li>Set <strong>To Email</strong> to <code>={{ $json.client_email }}</code>.</li>
+<li>Set <strong>Subject</strong> to <code>Invoice {{ $json.invoice_number }} from [Your Company]</code>.</li>
+<li>Under <strong>Attachments</strong>, select the binary property created by the PDF step (usually named <code>data</code>).</li>
+</ul>
+<h2>What usually goes wrong</h2>
+<p>Setting up the initial workflow is fast, but real-world edge cases can quietly break your pipeline.</p>
+<h3>Broken images in the PDF</h3>
+<p>If your logo is linked via a relative path or an unauthenticated HTTP link, the PDF renderer will fail or output a broken image icon. Always host your logo on a permanent, public HTTPS link, or embed it directly into the HTML template as a base64 string:</p>
+<pre><code class="language-html">&lt;img src=&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...&quot; /&gt;
+</code></pre>
+<h3>Floating-point calculation errors</h3>
+<p>Javascript handles numbers awkwardly. <code>0.1 + 0.2</code> becomes <code>0.30000000000000004</code>. If you calculate tax or totals directly inside your workflow nodes, always format explicit totals with <code>.toFixed(2)</code> before passing them into the HTML document. Otherwise, your client gets an invoice for £150.000000002.</p>
+<h3>Missing client details</h3>
+<p>If a sales rep leaves the client&#39;s billing email empty in your CRM, the execution will crash at the email node. Add an <strong>If</strong> node after your trigger to check that <code>client_email</code> contains a valid <code>@</code> symbol. If it fails, send a notification to a internal Slack or Teams channel asking someone to update the CRM record.</p>
+<h3>Deliverability failures</h3>
+<p>Sending automated invoice PDFs from a raw SMTP setup without proper SPF and DKIM records will land your emails straight in spam folders. Ensure your domain authentication is correct, or send emails through official Google Workspace / Microsoft 365 OAuth credentials in n8n.</p>
+<h2>Where this goes next</h2>
+<p>Generating and sending the invoice is only the first half of the process. Once you have this core workflow running cleanly, you can extend it:</p>
+<ol>
+<li><strong>Automatic Storage:</strong> Add a <strong>Google Drive</strong> or <strong>Dropbox</strong> node right after the PDF step to archive every generated invoice into a shared folder organised by year and month.</li>
+<li><strong>Reconciliation:</strong> Record the invoice details in a master accounting Google Sheet or database with a status marked as <code>UNPAID</code>.</li>
+<li><strong>Automated Reminders:</strong> Create a secondary workflow that runs every morning, checks your sheet for invoices past their due date, and sends polite reminder emails automatically.</li>
+</ol>
+
+    </div>
+    <div class="post-cta">
+      <h3>Want this built for your business?</h3>
+      <p>I build AI agents and automation systems like the ones in this article — in production, not in theory. Book a free 30-minute call and I'll map out what it would take for you.</p>
+      <a class="btn btn-lg btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Free Call</a>
+    </div>
+    <a class="back-link" href="/blog/">← All articles</a>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="/" class="logo" style="margin:0"><span class="logo-dot"></span>Ganiyu Usman Ademola</a>
+        <p>AI &amp; Automation Engineer building agents and workflows that remove manual work for good. Available worldwide, remote.</p>
+        <div class="socials">
+          <a class="soc" href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a class="soc" href="https://github.com/ademola-low-code" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.7C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.14-.24-4.39-1.07-4.39-4.77a3.74 3.74 0 0 1 1-2.6 3.44 3.44 0 0 1 .09-2.56s.84-.27 2.75 1a9.63 9.63 0 0 1 5 0c1.91-1.29 2.75-1 2.75-1a3.44 3.44 0 0 1 .09 2.56 3.74 3.74 0 0 1 1 2.6c0 3.71-2.26 4.53-4.41 4.77a2.4 2.4 0 0 1 .69 1.87v2.77c0 .27.16.59.67.5A10 10 0 0 0 12 2z"/></svg></a>
+          <a class="soc" href="mailto:usmanganiyu1596@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Navigate</h5>
+        <a href="/#work">Featured Work</a>
+        <a href="/#services">Services &amp; Pricing</a>
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h5>Get In Touch</h5>
+        <a href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+        <a href="mailto:usmanganiyu1596@gmail.com?subject=Project%20Enquiry">usmanganiyu1596@gmail.com</a>
+        <a href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.upwork.com/freelancers/~01ed8a8588148146fe" target="_blank" rel="noopener">Upwork</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Ganiyu Usman Ademola</span>
+      <span>Built and automated by hand · Remote, worldwide</span>
+    </div>
+  </div>
+</footer>
+<div class="pill">
+  <div class="pill-in">
+    <a href="/#home"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a>
+    <a href="/#work"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>Work</span></a>
+    <a href="/blog/" class="on"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Blog</span></a>
+    <a href="/#contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact</span></a>
+  </div>
+</div>
+<script src="/assets/js/site.js?v=3" defer></script>
+</body>
+</html>
