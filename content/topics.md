@@ -31,7 +31,7 @@ Topics you add by hand are used first.
 - [x] How can I follow up with every lead without hiring anyone?
 - [x] How do I know whether to automate a task or hire someone for it?
 - [x] How can I generate and send branded invoices automatically?
-- [ ] How do I give an AI agent access to my live business data safely?
+- [x] How do I give an AI agent access to my live business data safely?
 - [ ] How can I stop my team copying the same data between apps all day?
 - [ ] Has anyone wired an AI site builder into an n8n workflow for new landing pages?
 - [ ] Anyone using n8n to track formula dispenser restocks and price drops?
@@ -150,3 +150,8 @@ Topics you add by hand are used first.
 - [ ] How do you handle webhook failures, retries, and delayed execution in n8n?
 - [ ] How to securely identify saved Telegram credentials in n8n Cloud?
 - [ ] How do you verify supplier contact routes from trade directories in n8n?
+- [ ] Your RAG pipeline updates documents. But does it forget the old ones?
+- [ ] When a free-tier workflow starts touching real data, what do you audit first?
+- [ ] What happens when an order changes while your AI agent is thinking?
+- [ ] How to Prevent Duplicate CRM Leads When n8n Workflows Receive Repeated Events?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
