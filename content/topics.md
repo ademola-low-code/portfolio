@@ -32,7 +32,7 @@ Topics you add by hand are used first.
 - [x] How do I know whether to automate a task or hire someone for it?
 - [x] How can I generate and send branded invoices automatically?
 - [x] How do I give an AI agent access to my live business data safely?
-- [ ] How can I stop my team copying the same data between apps all day?
+- [x] How can I stop my team copying the same data between apps all day?
 - [ ] Has anyone wired an AI site builder into an n8n workflow for new landing pages?
 - [ ] Anyone using n8n to track formula dispenser restocks and price drops?
 - [ ] How Do You Handle Client Credentials When Building n8n Automations for Non-Technical Clients?
@@ -154,4 +154,9 @@ Topics you add by hand are used first.
 - [ ] When a free-tier workflow starts touching real data, what do you audit first?
 - [ ] What happens when an order changes while your AI agent is thinking?
 - [ ] How to Prevent Duplicate CRM Leads When n8n Workflows Receive Repeated Events?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] How does your booking workflow know when someone's off?
+- [ ] Daily official UF value to Google Sheets: how would you make this n8n workflow idempotent?
+- [ ] Does n8n Cloud log Query Auth credentials or complete request URLs?
+- [ ] Does Guardrails PII Sanitization on n8n Cloud Send Data to External AI Services?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
