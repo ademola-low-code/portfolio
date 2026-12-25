@@ -33,7 +33,7 @@ Topics you add by hand are used first.
 - [x] How can I generate and send branded invoices automatically?
 - [x] How do I give an AI agent access to my live business data safely?
 - [x] How can I stop my team copying the same data between apps all day?
-- [ ] Has anyone wired an AI site builder into an n8n workflow for new landing pages?
+- [x] Has anyone wired an AI site builder into an n8n workflow for new landing pages?
 - [ ] Anyone using n8n to track formula dispenser restocks and price drops?
 - [ ] How Do You Handle Client Credentials When Building n8n Automations for Non-Technical Clients?
 - [ ] You inherit 50 n8n workflows from another developer. What's the FIRST thing you check?
@@ -159,4 +159,10 @@ Topics you add by hand are used first.
 - [ ] Daily official UF value to Google Sheets: how would you make this n8n workflow idempotent?
 - [ ] Does n8n Cloud log Query Auth credentials or complete request URLs?
 - [ ] Does Guardrails PII Sanitization on n8n Cloud Send Data to External AI Services?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] How are you managing automation across multiple client websites with n8n?
+- [ ] How would you add a random yes/no decision step to an n8n workflow?
+- [ ] What I'd automate next for a browser block-puzzle fan site (and what we built so far)?
+- [ ] How to test an n8n AI agent or workflow before go-live: 5 failure tests (ours scored 94/100 and still failed)?
+- [ ] How would you automate plot availability alerts from a housing project page?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
