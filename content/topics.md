@@ -34,7 +34,7 @@ Topics you add by hand are used first.
 - [x] How do I give an AI agent access to my live business data safely?
 - [x] How can I stop my team copying the same data between apps all day?
 - [x] Has anyone wired an AI site builder into an n8n workflow for new landing pages?
-- [ ] Anyone using n8n to track formula dispenser restocks and price drops?
+- [x] Anyone using n8n to track formula dispenser restocks and price drops?
 - [ ] How Do You Handle Client Credentials When Building n8n Automations for Non-Technical Clients?
 - [ ] You inherit 50 n8n workflows from another developer. What's the FIRST thing you check?
 - [ ] What's worse than a broken n8n workflow? One you already fixed… or so you thought. 😂?
@@ -165,4 +165,10 @@ Topics you add by hand are used first.
 - [ ] What I'd automate next for a browser block-puzzle fan site (and what we built so far)?
 - [ ] How to test an n8n AI agent or workflow before go-live: 5 failure tests (ours scored 94/100 and still failed)?
 - [ ] How would you automate plot availability alerts from a housing project page?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] How would you automate enquiry follow-up for a London marquee hire business?
+- [ ] Unable to get a clear licensing answer from n8n — how can I get official clarification?
+- [ ] How to test an n8n AI agent or workflow before go-live: 5 failure tests (ours scored 94/100 and still failed)?
+- [ ] If you run n8n workflows for clients: would you ask "did Client A run last night?" instead of opening n8n?
+- [ ] Do you keep AI budgets and data rules in one place, or in every workflow?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?

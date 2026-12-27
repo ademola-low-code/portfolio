@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="sV623p7vyGP_hwC50UyK5GpEBdG9VdT76B8qMQp-D2Q">
+<title>How to Track Formula Dispenser Restocks and Price Drops in n8n — Ganiyu Usman Ademola</title>
+<meta name="description" content="Build an automated n8n workflow to track formula inventory, calculate restock dates, and monitor web prices for discounts without paying for SaaS tools.">
+<link rel="canonical" href="https://ganiyuusman.netlify.app/blog/how-to-track-formula-dispenser-restocks-and-price-drops-in-n8n/">
+<meta property="og:title" content="How to Track Formula Dispenser Restocks and Price Drops in n8n — Ganiyu Usman Ademola">
+<meta property="og:description" content="Build an automated n8n workflow to track formula inventory, calculate restock dates, and monitor web prices for discounts without paying for SaaS tools.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ganiyuusman.netlify.app/blog/how-to-track-formula-dispenser-restocks-and-price-drops-in-n8n/">
+<meta property="og:site_name" content="Ganiyu Usman Ademola">
+<meta property="og:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ganiyu Usman Ademola — I build AI agents that run businesses while you sleep">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta name="theme-color" content="#0C1618">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1618'/%3E%3Ccircle cx='10' cy='16' r='4' fill='%2317A85E'/%3E%3Crect x='16' y='14.5' width='8' height='3' rx='1.5' fill='%2317A85E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Track Formula Dispenser Restocks and Price Drops in n8n — Ganiyu Usman Ademola","description":"Build an automated n8n workflow to track formula inventory, calculate restock dates, and monitor web prices for discounts without paying for SaaS tools.","datePublished":"2026-12-27T00:00:00.000Z","dateModified":"2026-12-27T00:00:00.000Z","author":{"@type":"Person","name":"Ganiyu Usman Ademola","url":"https://ganiyuusman.netlify.app"},"publisher":{"@type":"Person","name":"Ganiyu Usman Ademola"},"mainEntityOfPage":"https://ganiyuusman.netlify.app/blog/how-to-track-formula-dispenser-restocks-and-price-drops-in-n8n/"}</script>
+</head>
+<body>
+<div class="grain"></div>
+<nav id="nav">
+  <a href="/" class="logo"><span class="logo-dot"></span>Ganiyu</a>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+  </ul>
+  <a class="btn btn-sm btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Call</a>
+  <button class="menu-btn" id="menubtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<article class="post">
+  <div class="wrap-narrow">
+    <div class="post-meta">
+      <span class="post-cat">Business Operations</span>
+      <span>27 December 2026</span>
+      <span>·</span>
+      <span>5 min read</span>
+    </div>
+    <h1>How to Track Formula Dispenser Restocks and Price Drops in n8n</h1>
+    <p class="excerpt">Build an automated n8n workflow to track formula inventory, calculate restock dates, and monitor web prices for discounts without paying for SaaS tools.</p>
+    <div class="prose">
+<p>If you run a baby store, a daycare network, or sell formula dispensers online, tracking stock levels and supplier pricing is a constant headache. Baby formula has strict shelf lives, supply chains break quickly, and suppliers change wholesale or retail prices without warning.</p>
+<p>Most business owners end up doing this manually. Someone opens five supplier tabs every morning, checks the price of European infant formula, and writes it in a spreadsheet. Then they check the current dispenser inventory, guess when it will run out based on last week&#39;s sales, and hope they do not get caught short.</p>
+<p>You can automate both jobs inside n8n for zero extra software cost. One workflow monitors web pages for price drops on formula or dispensers. The other calculates your inventory burn rate and alerts you before you run out of stock.</p>
+<p>Here is how to set up both pipelines step by step.</p>
+<h2>Pipeline 1: Tracking price drops on formula and dispensers</h2>
+<p>To catch a price drop, you do not need an expensive web scraping service. You need three nodes in n8n: an HTTP Request node to fetch the webpage, an HTML node to extract the price, and a Code node to compare today&#39;s price against yesterday&#39;s record.</p>
+<h3>Step 1: Fetching the supplier page</h3>
+<p>Add an <strong>HTTP Request</strong> node. Set the method to <code>GET</code> and paste the URL of the product page you want to track. </p>
+<p>Set the response format to <code>Text</code> (or <code>HTML</code>). If the supplier blocks basic web scrapers, add a simple <code>User-Agent</code> header so your request looks like a standard web browser:</p>
+<pre><code class="language-text">User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+</code></pre>
+<h3>Step 2: Extracting the price value</h3>
+<p>Add an <strong>HTML</strong> node immediately after the HTTP Request. Set the Extraction Values operation to <code>Extract Element</code>.</p>
+<p>You need the CSS selector for the price on that site. Right-click the price on the supplier&#39;s product page in Chrome or Firefox, click <strong>Inspect</strong>, and find the class or ID wrapping the price. </p>
+<p>For example, if the page HTML looks like this:
+<code>&lt;span class=&quot;product-price&quot;&gt;$49.99&lt;/span&gt;</code></p>
+<p>Your CSS selector inside n8n will be <code>.product-price</code>. The HTML node will output <code>$49.99</code>.</p>
+<h3>Step 3: Cleaning the string and comparing prices</h3>
+<p>Websites output prices as strings containing currency symbols, commas, or spaces. You must clean that string into a raw number before you can do math on it.</p>
+<p>Pass the HTML node output into a <strong>Code</strong> node (JavaScript):</p>
+<pre><code class="language-javascript">// Clean the incoming price string
+const rawPrice = $json.extractedPrice; // e.g., &quot;$49.99&quot;
+const currentPrice = parseFloat(rawPrice.replace(/[^0-9.]/g, &#39;&#39;));
+
+// Fetch the last recorded price from your database or previous node
+const previousPrice = $json.lastPrice || currentPrice;
+
+const priceDropped = currentPrice &lt; previousPrice;
+const dropAmount = previousPrice - currentPrice;
+
+return {
+  json: {
+    product: $json.productName,
+    currentPrice,
+    previousPrice,
+    priceDropped,
+    dropAmount
+  }
+};
+</code></pre>
+<p>If <code>priceDropped</code> is <code>true</code>, route the execution to a <strong>Slack</strong>, <strong>Email</strong>, or <strong>WhatsApp</strong> node to alert your purchasing team instantly.</p>
+<h2>Pipeline 2: Calculating dispenser restock dates</h2>
+<p>Tracking physical inventory—like formula dispensers, water filters, or replacement parts—requires looking at your sales velocity rather than just your current stock count. </p>
+<p>Knowing you have 15 units left is useless. Knowing you sell 3 units a day means you have 5 days before an out-of-stock emergency.</p>
+<h3>Step 1: Pulling sales and inventory data</h3>
+<p>Connect your inventory source (Google Sheets, Airtable, or your ERP) to n8n. You need two numbers:</p>
+<ol>
+<li><code>current_stock</code> (units on hand)</li>
+<li><code>sales_last_7_days</code> (total units sold over the past week)</li>
+</ol>
+<h3>Step 2: Calculating days until stockout</h3>
+<p>Add a <strong>Code</strong> node to calculate your daily burn rate and estimated restock date:</p>
+<pre><code class="language-javascript">const stock = $json.current_stock;
+const sales7Days = $json.sales_last_7_days;
+const leadTimeDays = 5; // Days it takes supplier to deliver
+
+const dailyBurnRate = sales7Days / 7;
+const daysRemaining = dailyBurnRate &gt; 0 ? stock / dailyBurnRate : 999;
+
+const reorderNeeded = daysRemaining &lt;= leadTimeDays;
+
+return {
+  json: {
+    sku: $json.sku,
+    stock,
+    dailyBurnRate: dailyBurnRate.toFixed(2),
+    daysRemaining: Math.floor(daysRemaining),
+    reorderNeeded
+  }
+};
+</code></pre>
+<p>When building custom inventory tools, keeping data models minimal saves time. For instance, when I built StayEase—a hotel guest-request system—I ran the entire logic on six n8n workflows connected to a single Google Sheet. You do not need a complex database to track fast-moving stock; a clean sheet and accurate burn-rate math are enough.</p>
+<h3>Step 3: Triggering automated supplier purchase orders</h3>
+<p>Add an <strong>If</strong> node checking if <code>reorderNeeded</code> is <code>true</code>. </p>
+<p>If it is, n8n can generate a draft purchase order email to your supplier or send an alert to a manager&#39;s WhatsApp with quick-reply buttons to approve the reorder.</p>
+<h2>What usually goes wrong</h2>
+<p>When building web monitors and inventory trackers in n8n, these four points break workflows most often:</p>
+<h3>1. JavaScript-rendered pages (React / Vue)</h3>
+<p>The HTTP Request node only fetches raw HTML. If the supplier&#39;s site uses React, Next.js, or Client-Side Rendering to render prices dynamically, the HTTP node returns a blank page or an empty price tag.</p>
+<ul>
+<li><strong>The fix:</strong> Check if the supplier provides a hidden internal API (open Chrome DevTools -&gt; Network tab -&gt; Fetch/XHR while loading the page). If they do, query that API endpoint directly instead of scraping the HTML. If not, you will need a headless browser tool like Puppeteer or Browserless connected to n8n.</li>
+</ul>
+<h3>2. Uncleaned currency formatting</h3>
+<p>If a price changes from <code>$999.00</code> to <code>$1,050.00</code>, a basic <code>parseFloat()</code> without regex striping will parse <code>$1,050.00</code> as <code>1</code> because it stops at the comma. </p>
+<ul>
+<li><strong>The fix:</strong> Always strip every character except numbers and decimals using <code>.replace(/[^0-9.]/g, &#39;&#39;)</code> before doing numerical comparisons.</li>
+</ul>
+<h3>3. Missing lead time margins</h3>
+<p>A common mistake is setting alerts to trigger when <code>current_stock == 0</code> or when you hit a static minimum number (e.g., &quot;alert when stock is under 10&quot;). If your supplier takes 4 days to ship, and you sell 5 dispensers a day, setting an alert at 10 units means you will be out of stock for 2 days before the delivery arrives.</p>
+<ul>
+<li><strong>The fix:</strong> Always calculate <code>daysRemaining</code> against dynamically moving 7-day or 14-day average sales, combined with your supplier&#39;s guaranteed lead time.</li>
+</ul>
+<h3>4. Silent HTML structure updates</h3>
+<p>Suppliers redesign their websites. If they change <code>&lt;span class=&quot;price&quot;&gt;</code> to <code>&lt;div id=&quot;target-price&quot;&gt;</code>, your selector breaks silently. The HTML node outputs <code>null</code>, and your code node fails.</p>
+<ul>
+<li><strong>The fix:</strong> Place an <strong>If</strong> node right after the HTML node to verify that the extracted price is not empty. If it is empty, trigger a notification alerting you that the scraper selector needs updating.</li>
+</ul>
+<h2>Limits and running costs</h2>
+<p>Running this setup inside n8n is lightweight:</p>
+<ul>
+<li><strong>Execution costs:</strong> Running a price check once every 6 hours takes 4 executions per day per product. On n8n Cloud or self-hosted instances, this footprint is negligible.</li>
+<li><strong>Proxy requirements:</strong> If you monitor 50+ e-commerce sites from a single IP, some stores will temporarily block your n8n server&#39;s IP address. For high-frequency scraping, route your HTTP Request nodes through a residential proxy service.</li>
+<li><strong>API Limits:</strong> If pulling sales data from Shopify, WooCommerce, or inventory databases, make sure your poll interval does not exceed your platform&#39;s API rate limits. Polling once an hour is usually more than enough for physical dispenser restocks.</li>
+</ul>
+
+    </div>
+    <div class="post-cta">
+      <h3>Want this built for your business?</h3>
+      <p>I build AI agents and automation systems like the ones in this article — in production, not in theory. Book a free 30-minute call and I'll map out what it would take for you.</p>
+      <a class="btn btn-lg btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Free Call</a>
+    </div>
+    <a class="back-link" href="/blog/">← All articles</a>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="/" class="logo" style="margin:0"><span class="logo-dot"></span>Ganiyu Usman Ademola</a>
+        <p>AI &amp; Automation Engineer building agents and workflows that remove manual work for good. Available worldwide, remote.</p>
+        <div class="socials">
+          <a class="soc" href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a class="soc" href="https://github.com/ademola-low-code" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.7C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.14-.24-4.39-1.07-4.39-4.77a3.74 3.74 0 0 1 1-2.6 3.44 3.44 0 0 1 .09-2.56s.84-.27 2.75 1a9.63 9.63 0 0 1 5 0c1.91-1.29 2.75-1 2.75-1a3.44 3.44 0 0 1 .09 2.56 3.74 3.74 0 0 1 1 2.6c0 3.71-2.26 4.53-4.41 4.77a2.4 2.4 0 0 1 .69 1.87v2.77c0 .27.16.59.67.5A10 10 0 0 0 12 2z"/></svg></a>
+          <a class="soc" href="mailto:usmanganiyu1596@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Navigate</h5>
+        <a href="/#work">Featured Work</a>
+        <a href="/#services">Services &amp; Pricing</a>
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h5>Get In Touch</h5>
+        <a href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+        <a href="mailto:usmanganiyu1596@gmail.com?subject=Project%20Enquiry">usmanganiyu1596@gmail.com</a>
+        <a href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.upwork.com/freelancers/~01ed8a8588148146fe" target="_blank" rel="noopener">Upwork</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Ganiyu Usman Ademola</span>
+      <span>Built and automated by hand · Remote, worldwide</span>
+    </div>
+  </div>
+</footer>
+<div class="pill">
+  <div class="pill-in">
+    <a href="/#home"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a>
+    <a href="/#work"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>Work</span></a>
+    <a href="/blog/" class="on"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Blog</span></a>
+    <a href="/#contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact</span></a>
+  </div>
+</div>
+<script src="/assets/js/site.js?v=3" defer></script>
+</body>
+</html>
