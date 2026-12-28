@@ -35,7 +35,7 @@ Topics you add by hand are used first.
 - [x] How can I stop my team copying the same data between apps all day?
 - [x] Has anyone wired an AI site builder into an n8n workflow for new landing pages?
 - [x] Anyone using n8n to track formula dispenser restocks and price drops?
-- [ ] How Do You Handle Client Credentials When Building n8n Automations for Non-Technical Clients?
+- [x] How Do You Handle Client Credentials When Building n8n Automations for Non-Technical Clients?
 - [ ] You inherit 50 n8n workflows from another developer. What's the FIRST thing you check?
 - [ ] What's worse than a broken n8n workflow? One you already fixed… or so you thought. 😂?
 - [ ] Verified community node approved on 2 Nov, but no page on n8n.io/integrations. What do we need to do?
@@ -172,3 +172,11 @@ Topics you add by hand are used first.
 - [ ] If you run n8n workflows for clients: would you ask "did Client A run last night?" instead of opening n8n?
 - [ ] Do you keep AI budgets and data rules in one place, or in every workflow?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] When an n8n workflow succeeds, how do you verify the right result actually happened?
+- [ ] How do you handle getting API keys/access from your clients? Our process feels broken?
+- [ ] How do you prevent duplicate actions when retrying a workflow?
+- [ ] How would you automate a AI job application machine?
+- [ ] How to manage user roles and permissions in automation tools?
+- [ ] How are you splitting duplicate webhooks (200 OK) vs. real Postgres outages (503) in self-hosted n8n?
+- [ ] How would you automate booking reminders for a local cleaning team?
+- [ ] How are you building AI chatbots with n8n and integrating them with business applications?

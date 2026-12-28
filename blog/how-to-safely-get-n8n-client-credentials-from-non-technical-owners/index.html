@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="sV623p7vyGP_hwC50UyK5GpEBdG9VdT76B8qMQp-D2Q">
+<title>How to Safely Get n8n Client Credentials from Non-Technical Owners — Ganiyu Usman Ademola</title>
+<meta name="description" content="Learn how to collect API keys, OAuth tokens, and passwords from non-technical clients for n8n workflows without breaking security or losing access.">
+<link rel="canonical" href="https://ganiyuusman.netlify.app/blog/how-to-safely-get-n8n-client-credentials-from-non-technical-owners/">
+<meta property="og:title" content="How to Safely Get n8n Client Credentials from Non-Technical Owners — Ganiyu Usman Ademola">
+<meta property="og:description" content="Learn how to collect API keys, OAuth tokens, and passwords from non-technical clients for n8n workflows without breaking security or losing access.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ganiyuusman.netlify.app/blog/how-to-safely-get-n8n-client-credentials-from-non-technical-owners/">
+<meta property="og:site_name" content="Ganiyu Usman Ademola">
+<meta property="og:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ganiyu Usman Ademola — I build AI agents that run businesses while you sleep">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ganiyuusman.netlify.app/assets/img/og.jpg">
+<meta name="theme-color" content="#0C1618">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1618'/%3E%3Ccircle cx='10' cy='16' r='4' fill='%2317A85E'/%3E%3Crect x='16' y='14.5' width='8' height='3' rx='1.5' fill='%2317A85E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Safely Get n8n Client Credentials from Non-Technical Owners — Ganiyu Usman Ademola","description":"Learn how to collect API keys, OAuth tokens, and passwords from non-technical clients for n8n workflows without breaking security or losing access.","datePublished":"2026-12-28T00:00:00.000Z","dateModified":"2026-12-28T00:00:00.000Z","author":{"@type":"Person","name":"Ganiyu Usman Ademola","url":"https://ganiyuusman.netlify.app"},"publisher":{"@type":"Person","name":"Ganiyu Usman Ademola"},"mainEntityOfPage":"https://ganiyuusman.netlify.app/blog/how-to-safely-get-n8n-client-credentials-from-non-technical-owners/"}</script>
+</head>
+<body>
+<div class="grain"></div>
+<nav id="nav">
+  <a href="/" class="logo"><span class="logo-dot"></span>Ganiyu</a>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+  </ul>
+  <a class="btn btn-sm btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Call</a>
+  <button class="menu-btn" id="menubtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<article class="post">
+  <div class="wrap-narrow">
+    <div class="post-meta">
+      <span class="post-cat">n8n &amp; Integrations</span>
+      <span>28 December 2026</span>
+      <span>·</span>
+      <span>6 min read</span>
+    </div>
+    <h1>How to Safely Get n8n Client Credentials from Non-Technical Owners</h1>
+    <p class="excerpt">Learn how to collect API keys, OAuth tokens, and passwords from non-technical clients for n8n workflows without breaking security or losing access.</p>
+    <div class="prose">
+<p>Building an n8n workflow for a client usually takes a few hours. Getting their login details and API keys often takes three days, five emails, and a plain-text password sent over WhatsApp.</p>
+<p>Non-technical business owners do not know what a Bearer token is. They do not know where to find their Stripe secret key, and if you ask them to set up a Google Cloud Console project to get an OAuth Client ID, they will simply stop replying.</p>
+<p>If you handle this badly, you end up with two problems. Either you hold all their secret keys on your own accounts—which makes you a liability—or you spend hours on Zoom walking them through setting screens. </p>
+<p>Here is the exact framework I use to collect, store, and manage client credentials when building production automations in n8n.</p>
+<h2>Rule 1: Never accept credentials in plain text</h2>
+<p>Before looking at how to get credentials, set a strict rule on how <em>not</em> to get them. </p>
+<p>Do not let clients email you passwords. Do not accept API keys over Slack, WhatsApp, or Upwork messages. Plain-text channels get indexed, backed up to personal devices, and exposed in data breaches. </p>
+<p>When a client sends a key over chat, immediately delete the message, explain why, and send them a secure link. </p>
+<p>Use a zero-knowledge password tool like Bitwarden Send or Password Pusher. You send the client a link where they paste the secret key. The link expires after one view or 24 hours. The secret never sits in your email inbox or chat logs.</p>
+<h2>The Three Access Modes</h2>
+<p>Every app your client uses will fall into one of three access tiers. You should always try to use Tier 1 first.</p>
+<pre><code>+-------------------------------------------------------------------+
+| ACCESS TIER  | METHOD                 | BEST FOR                  |
++--------------+------------------------+---------------------------+
+| Tier 1       | Native Team Invite     | Stripe, Shopify, Airtable |
+| Tier 2       | Restricted API Keys    | SendGrid, OpenAI, Twilio  |
+| Tier 3       | OAuth / Webhooks Only  | Google Workspace, Meta    |
++-------------------------------------------------------------------+
+</code></pre>
+<h3>Tier 1: Native Team Invites (The Gold Standard)</h3>
+<p>The safest way to build an n8n workflow for a client is to never handle their main password or API key at all. </p>
+<p>Apps like Stripe, Airtable, Shopify, and Make allow account owners to invite team members with specific roles. </p>
+<ol>
+<li>Have the client invite your business email as a Developer or Manager.</li>
+<li>Log into the platform with your own account.</li>
+<li>Generate the API key or connect the n8n OAuth app directly under your profile.</li>
+</ol>
+<p>If the client offboards you later, they simply revoke your email access. They do not need to rotate all their API keys or change their account passwords.</p>
+<h3>Tier 2: Restricted API Keys</h3>
+<p>When team invites are not available, ask for a restricted API key. </p>
+<p>Never ask for a global account API key if the app supports granular permissions. For example, when I built a Twilio MMS-to-email pipeline for an Australian marketing agency, we did not use full account credentials where a key could delete phone numbers. We generated a restricted key scoped strictly to message reading and media fetching.</p>
+<p>Provide the client with a 3-step screenshot guide showing:</p>
+<ol>
+<li>The exact URL to their API settings page.</li>
+<li>Which button to click (&quot;Create Secret Key&quot;).</li>
+<li>Which exact checkboxes to tick (e.g., <code>Read: Invoices</code>, <code>Write: Customers</code>).</li>
+</ol>
+<h3>Tier 3: OAuth App Sharing</h3>
+<p>Google Workspace and Meta (WhatsApp Business API) are the hardest platforms for non-technical clients. </p>
+<p>To connect n8n to Google Sheets or Gmail via OAuth, n8n needs a <code>Client ID</code> and <code>Client Secret</code> from Google Cloud Console. Expecting a business owner to set up a Google Cloud project, configure an OAuth consent screen, and publish an app is unrealistic.</p>
+<p>For these services, you have two options:</p>
+<ul>
+<li><strong>Option A:</strong> Schedule a 15-minute screen-share call. You point, they click. You set up the OAuth project inside their account while they watch.</li>
+<li><strong>Option B:</strong> Use a centralized n8n OAuth app hosted on your instance, and send them an authorization link.</li>
+</ul>
+<p>For standard apps, Option A is almost always faster than trying to debug why their custom OAuth app is throwing a <code>redirect_uri_mismatch</code> error.</p>
+<h2>Storing Credentials Safely in n8n</h2>
+<p>Once you have the credentials, where do they live? It depends on who owns the n8n instance.</p>
+<h3>Case A: Client-Hosted n8n Instance</h3>
+<p>If the client owns the n8n instance (on n8n Cloud or their own server):</p>
+<ol>
+<li>Log into their instance using a dedicated Developer account they created for you.</li>
+<li>Enter the keys directly into n8n’s native <strong>Credentials</strong> manager.</li>
+<li>Never write credentials inside code nodes, HTTP Header parameters, or workflow variables.</li>
+</ol>
+<p>n8n encrypts all stored credentials in its database using an encryption key (<code>N8N_ENCRYPTION_KEY</code>) set in the environment variables.</p>
+<h3>Case B: Agency-Hosted n8n Instance</h3>
+<p>If you host the n8n instance and run automations for multiple clients on one server:</p>
+<ul>
+<li>Use <strong>Environments/Variables</strong> or <strong>n8n Environments</strong> (on Enterprise) to separate keys.</li>
+<li>Prefix every credential clearly: <code>CLIENT_NAME_STRIPE_API</code>, <code>CLIENT_NAME_TWILIO_SID</code>.</li>
+<li>Store shared secrets in an external secrets manager like Infisical or AWS Secrets Manager if you manage high-compliance data.</li>
+</ul>
+<p>When building ELARA—a WhatsApp spa concierge with live capacity control—and PE-RAS—a clinic system handling patient reminders—keeping credentials strictly separated was vital. Clinic patient data and spa inventory need completely segregated API scopes.</p>
+<pre><code># BAD PRACTICE (Inside an n8n Function or HTTP Node)
+headers: {
+  &quot;Authorization&quot;: &quot;Bearer sk_live_998877665544332211&quot; 
+}
+
+# GOOD PRACTICE (Using n8n Credential Object)
+n8n Credential Name: Stripe Production Account
+Auth Type: Header Auth / Bearer Token
+Environment Variable Reference:={{ $env.CLIENT_STRIPE_KEY }}
+</code></pre>
+<h2>What usually goes wrong</h2>
+<p>Even simple credential handoffs break in predictable ways. Here are the four issues that cause 90% of failures:</p>
+<h3>1. The key was generated in a Sandbox / Test environment</h3>
+<p>Clients frequently send test keys instead of live keys. You build the workflow, test it, and everything works. Then you launch, and real customer actions do not trigger the workflow. </p>
+<ul>
+<li><strong>The fix:</strong> Stripe keys start with <code>sk_test_</code> or <code>sk_live_</code>. PayProc keys usually have explicit environment prefixes. Always check the string prefix before pasting it into n8n.</li>
+</ul>
+<h3>2. Password reset revokes the API key</h3>
+<p>Some legacy platforms (and certain custom CRMs) tie API tokens directly to a user&#39;s password session. When the business owner updates their personal password, the API token breaks silently.</p>
+<ul>
+<li><strong>The fix:</strong> Always ask the client to create a service user account (e.g., <code>automation@clientdomain.com</code>) rather than generating keys under their personal login.</li>
+</ul>
+<h3>3. IP Whitelisting blocks n8n execution</h3>
+<p>Many security-conscious clients turn on IP whitelisting in their systems (like Shopify Plus or private ERPs). They generate the API key, hand it to you, but n8n throws a <code>403 Forbidden</code> error on execution.</p>
+<ul>
+<li><strong>The fix:</strong> Keep a static IP address on your n8n instance (using a VPN or fixed Cloud Elastic IP). Provide this IP address to the client during onboarding so their IT team can whitelist it before you start building.</li>
+</ul>
+<h3>4. Expiring OAuth Refresh Tokens</h3>
+<p>If you set up a Google or Microsoft OAuth connection while an app is still in &quot;Testing&quot; mode inside the Developer Console, the access token will expire every 7 days. Your workflow will stop running every Sunday night.</p>
+<ul>
+<li><strong>The fix:</strong> Ensure the GCP OAuth Consent screen status is switched from <strong>Testing</strong> to <strong>In Production</strong>, even if you do not submit it for full verification.</li>
+</ul>
+<h2>The Handover Protocol</h2>
+<p>When the project is finished, clean up your access.</p>
+<p>If you built the workflow on your n8n instance and are transferring it to the client:</p>
+<ol>
+<li>Export the workflow JSON file.</li>
+<li>Select <strong>&quot;Strip Credentials&quot;</strong> during the export process.</li>
+<li>Import the JSON into the client&#39;s n8n instance.</li>
+<li>Have the client open each node and select their own stored credentials from the dropdown menu.</li>
+</ol>
+<p>Once the system is running in production and verified, ask the client to revoke any temporary developer invites or admin accounts they gave you, unless you are on an ongoing maintenance contract. </p>
+<p>This protects both parties: the client maintains full control of their infrastructure, and you are not responsible if someone else changes a setting six months later.</p>
+
+    </div>
+    <div class="post-cta">
+      <h3>Want this built for your business?</h3>
+      <p>I build AI agents and automation systems like the ones in this article — in production, not in theory. Book a free 30-minute call and I'll map out what it would take for you.</p>
+      <a class="btn btn-lg btn-green" href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a Free Call</a>
+    </div>
+    <a class="back-link" href="/blog/">← All articles</a>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="/" class="logo" style="margin:0"><span class="logo-dot"></span>Ganiyu Usman Ademola</a>
+        <p>AI &amp; Automation Engineer building agents and workflows that remove manual work for good. Available worldwide, remote.</p>
+        <div class="socials">
+          <a class="soc" href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a class="soc" href="https://github.com/ademola-low-code" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.7C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.14-.24-4.39-1.07-4.39-4.77a3.74 3.74 0 0 1 1-2.6 3.44 3.44 0 0 1 .09-2.56s.84-.27 2.75 1a9.63 9.63 0 0 1 5 0c1.91-1.29 2.75-1 2.75-1a3.44 3.44 0 0 1 .09 2.56 3.74 3.74 0 0 1 1 2.6c0 3.71-2.26 4.53-4.41 4.77a2.4 2.4 0 0 1 .69 1.87v2.77c0 .27.16.59.67.5A10 10 0 0 0 12 2z"/></svg></a>
+          <a class="soc" href="mailto:usmanganiyu1596@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Navigate</h5>
+        <a href="/#work">Featured Work</a>
+        <a href="/#services">Services &amp; Pricing</a>
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h5>Get In Touch</h5>
+        <a href="https://calendly.com/usmanganiyu1596/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+        <a href="mailto:usmanganiyu1596@gmail.com?subject=Project%20Enquiry">usmanganiyu1596@gmail.com</a>
+        <a href="https://www.linkedin.com/in/usman-ademola-ganiyu-2867a422b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.upwork.com/freelancers/~01ed8a8588148146fe" target="_blank" rel="noopener">Upwork</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Ganiyu Usman Ademola</span>
+      <span>Built and automated by hand · Remote, worldwide</span>
+    </div>
+  </div>
+</footer>
+<div class="pill">
+  <div class="pill-in">
+    <a href="/#home"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a>
+    <a href="/#work"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>Work</span></a>
+    <a href="/blog/" class="on"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Blog</span></a>
+    <a href="/#contact"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact</span></a>
+  </div>
+</div>
+<script src="/assets/js/site.js?v=3" defer></script>
+</body>
+</html>
