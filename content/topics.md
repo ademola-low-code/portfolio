@@ -36,7 +36,7 @@ Topics you add by hand are used first.
 - [x] Has anyone wired an AI site builder into an n8n workflow for new landing pages?
 - [x] Anyone using n8n to track formula dispenser restocks and price drops?
 - [x] How Do You Handle Client Credentials When Building n8n Automations for Non-Technical Clients?
-- [ ] You inherit 50 n8n workflows from another developer. What's the FIRST thing you check?
+- [x] You inherit 50 n8n workflows from another developer. What's the FIRST thing you check?
 - [ ] What's worse than a broken n8n workflow? One you already fixed… or so you thought. 😂?
 - [ ] Verified community node approved on 2 Nov, but no page on n8n.io/integrations. What do we need to do?
 - [ ] N8N Agent Slack Chat response fix?
@@ -180,3 +180,9 @@ Topics you add by hand are used first.
 - [ ] How are you splitting duplicate webhooks (200 OK) vs. real Postgres outages (503) in self-hosted n8n?
 - [ ] How would you automate booking reminders for a local cleaning team?
 - [ ] How are you building AI chatbots with n8n and integrating them with business applications?
+- [ ] Do you check your clients' workflows many times a day? Would a live "all quiet" line replace that?
+- [ ] Can I trigger Gemini 4 Live from n8n for hands-free voice notes?
+- [ ] After the Mistral Vibe incident: how do you protect API keys in n8n?
+- [ ] How to prevent binary_data table growth in n8n Queue Mode?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] Silent Failures in Production: How do you handle Observability & Global Error Handling for 20+ n8n Workflows?

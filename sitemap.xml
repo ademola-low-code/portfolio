@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ganiyuusman.netlify.app/</loc><priority>1.0</priority></url>
   <url><loc>https://ganiyuusman.netlify.app/blog/</loc><priority>0.8</priority></url>
+  <url><loc>https://ganiyuusman.netlify.app/blog/inherited-50-n8n-workflows-check-this-first-before-editing/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://ganiyuusman.netlify.app/blog/how-to-safely-get-n8n-client-credentials-from-non-technical-owners/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://ganiyuusman.netlify.app/blog/how-to-track-formula-dispenser-restocks-and-price-drops-in-n8n/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://ganiyuusman.netlify.app/blog/how-to-wire-an-ai-website-builder-into-n8n-for-landing-pages/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
