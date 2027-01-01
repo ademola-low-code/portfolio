@@ -37,7 +37,7 @@ Topics you add by hand are used first.
 - [x] Anyone using n8n to track formula dispenser restocks and price drops?
 - [x] How Do You Handle Client Credentials When Building n8n Automations for Non-Technical Clients?
 - [x] You inherit 50 n8n workflows from another developer. What's the FIRST thing you check?
-- [ ] What's worse than a broken n8n workflow? One you already fixed… or so you thought. 😂?
+- [x] What's worse than a broken n8n workflow? One you already fixed… or so you thought. 😂?
 - [ ] Verified community node approved on 2 Nov, but no page on n8n.io/integrations. What do we need to do?
 - [ ] N8N Agent Slack Chat response fix?
 - [ ] How do you handle the atomic claim for webhook duplicates?
@@ -186,3 +186,10 @@ Topics you add by hand are used first.
 - [ ] How to prevent binary_data table growth in n8n Queue Mode?
 - [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
 - [ ] Silent Failures in Production: How do you handle Observability & Global Error Handling for 20+ n8n Workflows?
+- [ ] How to test new automations without affecting production data?
+- [ ] When an AI agent works for a client, who should tap Approve: you or the client?
+- [ ] Beginner: workflow to log catalogue enquiries without duplicates?
+- [ ] The approval came 20 minutes too late. Does your workflow still run the action?
+- [ ] Two n8n agents shared a session key. How do you untangle the chat history?
+- [ ] How to Set Up an Error Workflow in n8n Before Production Fails?
+- [ ] How can I override Chrome blocking access to serial ports and API in page served by http from closed LAN?
